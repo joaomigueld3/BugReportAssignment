@@ -181,6 +181,50 @@ Componentes:
 - `run_all.sh` passa a rodar até o script 18.
 - `outputs/analise_exploratoria_short.md`: versão enxuta (cerca de 6 KB), folha de consulta do que a base permite, distinguindo campos conhecidos no report de campos só do histórico (`assignee`, `status`, `commit`, `commit_time`, `log`, `files` vêm da atribuição final e do commit de correção). Mesmos números de `analise_exploratoria.md`, sem as seções de proveniência e decisões.
 
+## Etapa 17: recálculo de período, desenvolvedores e texto na população FIXED, e tabela da Seção 3.8 (scripts 19 a 22; scripts editados em 2026-11-23, registro em 2026-12-09)
+
+**Feito.** Os descritivos de 07_period, 08_developers e 11_text tinham sido calculados sobre as 30.781 bugs brutos de `bug_commit`. Como a D10 fixou a base em resolução FIXED (29.383 bugs), foram criados `19_period_fixed.py`, `20_developers_fixed.py` e `21_text_fixed.py` (mesmos cálculos, sobre a população FIXED) e `22_table_38_fixed.py` (tabela consolidada para a Seção 3.8 da dissertação). Os quatro scripts estavam sem versionar e as saídas `outputs/19..22_*.txt` também. `run_all.sh` passou a rodar 02..22 (glob `0[2-9]_*.py 1[0-9]_*.py 2[0-2]_*.py`). O arquivo `qq` na raiz é um `git log` colado, sem relação com a análise, e foi ignorado.
+
+**Situação do log bruto.** `registro/sessoes.log` só tem a entrada da sessão de 2026-10-14; não há entrada das sessões posteriores. Esta etapa foi reconstruída a partir do `git status`, das datas de edição dos scripts e das saídas, não de captura de hook.
+
+**Conferência.** (fato) Reexecutei os quatro scripts nesta sessão de registro e comparei com `cmp` as saídas com as cópias anteriores: idênticas byte a byte nos quatro casos. (fato, 22) Pares bug-author: 6.954 (BIRT), 9.220 (UI), 8.525 (JDT), 5.873 (SWT), total 30.572, igual ao `18_eda_base`.
+
+**Auditoria do filtro FIXED (19 e 22).**
+
+| Projeto | Linhas brutas | Bugs brutos | Linhas FIXED | Bugs FIXED | Bugs removidos | Retidos |
+|---|---|---|---|---|---|---|
+| BIRT | 8.913 | 6.820 | 8.713 | 6.658 | 162 | 97,62% |
+| Eclipse UI | 13.090 | 9.424 | 12.079 | 8.854 | 570 | 93,95% |
+| JDT | 10.494 | 8.620 | 10.075 | 8.277 | 343 | 96,02% |
+| SWT | 8.565 | 5.917 | 8.058 | 5.594 | 323 | 94,54% |
+| Total | 41.062 | 30.781 | 38.925 | 29.383 | 1.398 | 95,46% |
+
+**Período (19).**
+- (fato) Na população FIXED o `report_time` mínimo não muda (2001-10-10 UI e JDT; 2005-06-14 BIRT; 2002-02-19 SWT). O `report_time` máximo de UI cai de 2014-01-17 (bruto, 07) para 2014-01-06; os de JDT e BIRT não mudam; o de SWT fica no mesmo dia (2014-01-17) com horário anterior. O maior `commit_time` é 2014-01-17 14:21:51 (SWT).
+- (fato) BIRT concentra 6.216 dos 6.658 bugs FIXED (93,4%) entre 2005 e 2009 por `report_time`. O ano 2014 tem 9 bugs FIXED no total (UI 1, JDT 1, SWT 7).
+- (fato) 80º percentil de `report_time`: 2009-03-18 (BIRT), 2010-03-10 (UI), 2007-11-29 (JDT), 2009-05-24 (SWT). No bruto (07) eram 2009-03-18, 2010-03-23, 2007-11-26 e 2009-05-20: diferenças de 0 a 13 dias, sem mudar o mês.
+- (não confirmado) Fuso de origem de `report_time` e `commit_time` (DATETIME sem fuso).
+
+**Desenvolvedores (20).** Corte de 80% de `report_time` por projeto, sobre bugs FIXED. As contagens de authors são **provisórias até a D11** (identidades heterogêneas podem inflar o número).
+- (fato) Authors distintos, bruto (08) para FIXED (20): BIRT 74 para 74, UI 143 para 138, JDT 55 para 53, SWT 42 para 41. Assignees: 148 para 132, 180 para 168, 163 para 148, 109 para 97.
+- (fato) Mediana de bugs por author (pares bug-author) em FIXED: 25,5 (BIRT), 3 (UI), 2 (JDT), 12 (SWT); no bruto SWT era 10. Máximo por author: 727, 1.704, 1.951, 1.346. Os 10 maiores authors cobrem 60,6%, 72,6%, 92,7%, 90,3% dos pares.
+- (fato) Authors só após o corte: 15, 64, 25, 13 (bruto: 15, 65, 27, 14). Itens pós-corte de author não visto: 3,8%, 11,4%, 2,8%, 6,9% (bruto: 3,7%, 10,0%, 2,9%, 6,8%). UI é o único projeto em que a fração sobe mais de um ponto percentual.
+- (fato) Authors com ao menos 10 bugs: 47, 44, 22, 21; com ao menos 100: 21, 19, 12, 11.
+- (fato) Assignee excluindo contas genéricas (regex de 06): 117, 146, 134, 86 distintos; 1.871 bugs removidos (bruto: 2.405 em 08).
+- (fato) Soma dos authors distintos por projeto: 306; união por string idêntica entre os quatro projetos: 284 (22 strings repetidas entre projetos). (inferência) Podem ser a mesma pessoa em mais de um projeto ou homônimos de login; não resolvido (D11).
+
+**Texto (21).**
+- (fato) Na população FIXED: 0 nulos SQL, 0 bugs com `summary` ou `description` diferentes entre suas linhas, 0 `summary` vazios, 0 bugs com ambos vazios. `description` vazia: 1.758 (26,4%) BIRT, 1.756 (19,8%) UI, 1.245 (15,0%) JDT, 1.243 (22,2%) SWT; total 6.002 (20,427%).
+- (fato) Medianas de palavras em `description`: 46, 40, 48, 51; q90: 136, 148, 153, 174; q99: 298, 418, 356, 588. Mais de 300 palavras: 1,0%, 2,0%, 1,8%, 3,3%. Stack trace (heurística de 11): 6,1%, 9,8%, 11,2%, 5,6%. Exception/Error: 8,5%, 9,3%, 10,8%, 5,2%. Descrições com não ASCII: 84, 27, 39, 50.
+- (fato) O comprimento de `summary` inclui o prefixo `Bug <id> - ` (igual a 11; em 18 é medido sem o prefixo).
+
+**Tabela da Seção 3.8 (22).** Consolida, por projeto: bugs FIXED, authors (provisório), mediana e máximo de bugs por author, período de `report_time`, último commit, `summary` vazio e `description` vazia. (fato) Períodos de `report_time` por projeto: BIRT 2005-06-14 a 2013-12-06, UI 2001-10-10 a 2014-01-06, JDT 2001-10-10 a 2014-01-03, SWT 2002-02-19 a 2014-01-17; último commit 2013-12-19, 2014-01-17, 2014-01-14, 2014-01-17. A linha consolidada traz mediana 5 e máximo 1.951 sobre os pares (projeto, author). (inferência, leitura do código de 22) Essa mediana consolidada é calculada sobre os pares (projeto, author), não sobre bugs.
+
+**O que muda para o desenho.**
+- (inferência) Os números do Capítulo de Dados que ainda citem 07, 08 ou 11 devem passar a citar 19, 20, 21 e 22, porque a base decidida (D10) é a FIXED. As diferenças são pequenas na maioria das células, mas não nulas (por exemplo, SWT: mediana de bugs por author de 10 para 12; UI: itens pós-corte de author não visto de 10,0% para 11,4%).
+- (não confirmado) A tabela só será definitiva quando a D11 fechar, pois depende da contagem de authors.
+- Não há decisão nova de método. D2, D10, D11 e a nota do `run_all.sh` não mudaram de status.
+
 ## Itens que precisam do pesquisador
 
 Ver `DECISIONS.md`. Pendências desta etapa: população-base, resolução de identidades, tratamento de contas genéricas e de bugs não fechados, e teste de sanidade com os arquivos de features (D8 inspecionado e encerrado; ver Etapa 12).

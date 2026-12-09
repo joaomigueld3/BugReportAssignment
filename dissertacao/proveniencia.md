@@ -90,7 +90,7 @@ Para conferência apenas, não são metas.
 ```
 data/raw/        dump original, somente leitura, fora do git
 data/interim/    SQL extraído, bugs.sqlite, zips extraídos, fora do git
-scripts/         01_restore.py a 14_verify_mysql.py, common.py, run_all.sh
+scripts/         01_restore.py a 22_table_38_fixed.py (14_ tem dois: alkhazi_filter e verify_mysql), common.py, run_all.sh
 outputs/         saídas agregadas, uma por script, versionadas
 dissertacao/     material por seção da dissertação
 registro/        log bruto das sessões, append-only
@@ -99,3 +99,5 @@ DECISIONS.md     decisões com evidência, abertas e fechadas
 ```
 
 (fato) Nenhum nome ou e-mail de desenvolvedor aparece em `outputs/`. Os endereços presentes na lista de contas genéricas (`Birt-Data-inbox@eclipse.org` e similares) são caixas de componente, não pessoais, conforme a regra 5 da seção 7 do CLAUDE.md.
+
+(atualização 2026-12-09) `scripts/run_all.sh` roda 01 e depois 02..22 pelo glob `0[2-9]_*.py 1[0-9]_*.py 2[0-2]_*.py`, ignorando `*verify_mysql*` (exigem contêiner MySQL ativo). Os scripts 19 a 22 têm data de edição 2026-11-23 e leem apenas `data/interim/bugs.sqlite`. (fato) Reexecutados em 2026-12-09, produziram saídas idênticas byte a byte às já existentes em `outputs/`.

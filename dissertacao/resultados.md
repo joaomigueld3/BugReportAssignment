@@ -72,6 +72,8 @@ Agrupado por tema. Todos os números vêm das saídas em `outputs/`, com o scrip
 
 ## 4. Período
 
+(atualização 2026-12-09) Números desta seção são da população bruta (30.781 bugs). Para a base da D10 (FIXED, 29.383 bugs), ver a seção 10.
+
 (fato, 07) Intervalo por projeto:
 
 | Projeto | `report_time` mínimo | `report_time` máximo | `commit_time` máximo |
@@ -86,6 +88,8 @@ Agrupado por tema. Todos os números vêm das saídas em `outputs/`, com o scrip
 (fato, 07) As datas são `DATETIME` sem fuso. (não confirmado) O fuso de origem de `report_time` em relação a `commit_time`.
 
 ## 5. Desenvolvedores
+
+(atualização 2026-12-09) Números desta seção são da população bruta (30.781 bugs). Para a base da D10 (FIXED, 29.383 bugs), ver a seção 10.
 
 (fato, 08) Contagens e concentração, com corte cronológico de 80% por `report_time`:
 
@@ -148,6 +152,8 @@ Agrupado por tema. Todos os números vêm das saídas em `outputs/`, com o scrip
 
 ## 8. Texto dos bug reports
 
+(atualização 2026-12-09) Números desta seção são da população bruta (30.781 bugs). Para a base da D10 (FIXED, 29.383 bugs), ver a seção 10.
+
 (fato, 11) Por bugs distintos. Nenhum nulo SQL e `summary` nunca vazio.
 
 | Projeto | Bugs | `description` vazia | Palavras em `summary` (mediana) | Palavras em `description` (mediana) | q90 | q99 | > 300 palavras | Stack trace | Exception/Error |
@@ -186,3 +192,83 @@ Agrupado por tema. Todos os números vêm das saídas em `outputs/`, com o scrip
 (fato, 13) `SVMrank_Models.zip` traz os 6 `.dat` de entrada, com as mesmas linhas e qid dos CSV e rank 1 ou 2, e 4 modelos SVM-light V6.20 de kernel linear, treinados nos folds 2 e 3 das duas abordagens. Não há modelo para o fold 1. (não confirmado) O significado do campo "number of training documents", entre 48 e 54, muito menor que as 1.208 queries.
 
 (fato, 13) O split **não é recuperável** a partir desses arquivos: nada define quais bugs pertencem a cada fold nem a data de corte. Por isso o teste de sanidade não foi tentado (D8).
+
+## 10. Descritivos na população FIXED (D10), scripts 19 a 22
+
+As seções 4, 5 e 8 acima foram calculadas sobre os 30.781 bugs brutos de `bug_commit` (scripts 07, 08, 11). A base decidida na D10 tem 29.383 bugs (resolução FIXED). Esta seção repete os cálculos sobre essa base e é a que deve ser citada na descrição do dataset. (fato) As saídas de 19 a 22 foram reexecutadas e ficaram idênticas byte a byte.
+
+### 10.1 Auditoria do filtro (22)
+
+| Projeto | Linhas brutas | Bugs brutos | Linhas FIXED | Bugs FIXED | Bugs removidos | Pares bug-author | Bugs com 2 ou mais authors |
+|---|---|---|---|---|---|---|---|
+| BIRT | 8.913 | 6.820 | 8.713 | 6.658 | 162 | 6.954 | 256 |
+| Eclipse UI | 13.090 | 9.424 | 12.079 | 8.854 | 570 | 9.220 | 334 |
+| JDT | 10.494 | 8.620 | 10.075 | 8.277 | 343 | 8.525 | 229 |
+| SWT | 8.565 | 5.917 | 8.058 | 5.594 | 323 | 5.873 | 244 |
+| Total | 41.062 | 30.781 | 38.925 | 29.383 | 1.398 | 30.572 | 1.063 |
+
+(fato, 19) Fração de bugs retidos: 97,62% (BIRT), 93,95% (UI), 96,02% (JDT), 94,54% (SWT), 95,46% no total. O total de pares bug-author coincide com o de `18_eda_base`.
+
+### 10.2 Período (19)
+
+| Projeto | `report_time` mínimo | `report_time` máximo | `commit_time` máximo | Quantil 0,8 de `report_time` |
+|---|---|---|---|---|
+| BIRT | 2005-06-14 | 2013-12-06 | 2013-12-19 | 2009-03-18 |
+| Eclipse UI | 2001-10-10 | 2014-01-06 | 2014-01-17 | 2010-03-10 |
+| JDT | 2001-10-10 | 2014-01-03 | 2014-01-14 | 2007-11-29 |
+| SWT | 2002-02-19 | 2014-01-17 | 2014-01-17 | 2009-05-24 |
+
+(fato, 19) Mudança em relação ao bruto (07): o `report_time` máximo de UI passa de 2014-01-17 para 2014-01-06. Os demais extremos não mudam de dia.
+
+(fato, 19) Bugs FIXED por ano de `report_time`, totais: 2001 464, 2002 2.292, 2003 2.172, 2004 2.898, 2005 3.639, 2006 3.931, 2007 3.930, 2008 3.159, 2009 2.850, 2010 2.007, 2011 862, 2012 700, 2013 470, 2014 9. BIRT tem 6.216 de 6.658 bugs (93,4%) entre 2005 e 2009. A tabela por projeto está em `outputs/19_period_fixed.txt`.
+
+(não confirmado) Fuso de origem de `report_time` e `commit_time` (DATETIME sem fuso).
+
+### 10.3 Desenvolvedores (20, 22)
+
+Contagens de authors **provisórias até a D11**. Corte de 80% de `report_time` por projeto.
+
+| `author` (pares bug-author) | BIRT | Eclipse UI | JDT | SWT |
+|---|---|---|---|---|
+| Authors distintos | 74 | 138 | 53 | 41 |
+| Authors distintos no bruto (08) | 74 | 143 | 55 | 42 |
+| Mediana de bugs por author | 25,5 | 3 | 2 | 12 |
+| Máximo de bugs por author | 727 | 1.704 | 1.951 | 1.346 |
+| Authors com até 5 bugs | 23 | 87 | 29 | 19 |
+| Share dos 10 maiores | 60,6% | 72,6% | 92,7% | 90,3% |
+| Authors só após o corte | 15 | 64 | 25 | 13 |
+| Itens pós-corte de author não visto | 3,8% | 11,4% | 2,8% | 6,9% |
+| Authors com ao menos 10 bugs | 47 | 44 | 22 | 21 |
+| Authors com ao menos 100 bugs | 21 | 19 | 12 | 11 |
+
+| `assignee` (1 por bug, referência) | BIRT | Eclipse UI | JDT | SWT |
+|---|---|---|---|---|
+| Assignees distintos | 132 | 168 | 148 | 97 |
+| Assignees distintos no bruto (08) | 148 | 180 | 163 | 109 |
+| Sem contas genéricas (regex de 06) | 117 | 146 | 134 | 86 |
+| Mediana de bugs por assignee | 6,5 | 5 | 3 | 2 |
+| Share dos 10 maiores | 43,5% | 65,6% | 79,1% | 85,8% |
+| Assignees só após o corte | 13 | 17 | 31 | 14 |
+| Itens pós-corte de assignee não visto | 1,4% | 7,1% | 4,0% | 6,0% |
+
+(fato, 20) Remover contas genéricas do `assignee` exclui 1.871 bugs na população FIXED (2.405 no bruto, 08).
+
+(fato, 22) Soma dos authors distintos por projeto: 306. União por string idêntica entre os quatro projetos: 284. A linha consolidada da tabela da Seção 3.8 usa a mediana (5) e o máximo (1.951) sobre os pares (projeto, author).
+
+(inferência) A leitura sobre SWT e JDT (espaço de classes pequeno e concentrado) se mantém: 41 e 53 authors, e os 10 maiores cobrem 90,3% e 92,7%.
+
+(não confirmado) Se as 22 strings de author repetidas entre projetos são a mesma pessoa. Depende da D11.
+
+### 10.4 Texto (21)
+
+(fato, 21) Nenhum nulo SQL, nenhum `summary` vazio, nenhum bug com ambos os campos vazios e nenhum bug cujas linhas tenham texto diferente entre si.
+
+| Projeto | Bugs | `description` vazia | Palavras em `summary` (mediana) | Palavras em `description` (mediana) | q90 | q99 | > 300 palavras | Stack trace | Exception/Error |
+|---|---|---|---|---|---|---|---|---|---|
+| BIRT | 6.658 | 1.758 (26,4%) | 12 | 46 | 136 | 298 | 1,0% | 6,1% | 8,5% |
+| Eclipse UI | 8.854 | 1.756 (19,8%) | 11 | 40 | 148 | 418 | 2,0% | 9,8% | 9,3% |
+| JDT | 8.277 | 1.245 (15,0%) | 11 | 48 | 153 | 356 | 1,8% | 11,2% | 10,8% |
+| SWT | 5.594 | 1.243 (22,2%) | 10 | 51 | 174 | 588 | 3,3% | 5,6% | 5,2% |
+| Total | 29.383 | 6.002 (20,427%) | | | | | | | |
+
+(fato, 21) O comprimento do `summary` inclui o prefixo `Bug <id> - `, como em 11; em 18 é medido sem ele. Stack trace e Exception/Error usam as heurísticas de 11, não validadas manualmente (A12). Descrições com caracteres não ASCII: 84, 27, 39 e 50.

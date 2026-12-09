@@ -73,11 +73,12 @@ Formato: data, título, status, evidência, alternativas, decisão, responsável
 - Evidência: `03_counts`: `bug_commit` (30.781 bugs, grão bug-commit, pares repetidos) contra `bug_and_files` (21.098 bugs, 1 linha por bug, só fixed e wontfix, sem assignee/author/importance/log). `bug_id` repete entre bancos (74 entre UI e JDT).
 - Alternativas: base `bug_commit` filtrada por status; base `bug_and_files` unida a `bug_commit` por (projeto, `bug_id`); outra.
 - Decisão: base `bug_commit` com chave (projeto, `bug_id`), filtrada por resolução FIXED (29.383 bugs distintos: BIRT 6.658, UI 8.854, JDT 8.277, SWT 5.594). `bug_and_files` não é a base.
+- Atualização 2026-12-09: `19_period_fixed`, `20_developers_fixed`, `21_text_fixed` e `22_table_38_fixed` recalculam período, desenvolvedores e texto sobre esta base (38.925 linhas, 29.383 bugs, 30.572 pares bug-author, 1.398 bugs removidos dos 30.781 brutos). Sem mudança de decisão.
 - Responsável: pesquisador.
 
 ## D11. Resolução de identidades e contas genéricas
 - Status: aberta (2026-10-14): o pesquisador ainda não aprovou o método híbrido recomendado.
-- Evidência: `06_label`: `author` mistura nomes completos e logins (46 de 74 sem espaço em BIRT; 47 authors de BIRT nunca aparecem como assignee). Contas genéricas por regex `inbox|triaged|^birt-`: 224 a 1.153 bugs por projeto; a regex é heurística minha, não validada. `08_developers`: 12 a 65 desenvolvedores aparecem só depois do corte de 80%.
+- Evidência: `06_label`: `author` mistura nomes completos e logins (46 de 74 sem espaço em BIRT; 47 authors de BIRT nunca aparecem como assignee). Contas genéricas por regex `inbox|triaged|^birt-`: 224 a 1.153 bugs por projeto; a regex é heurística minha, não validada. `08_developers`: 12 a 65 desenvolvedores aparecem só depois do corte de 80%. Atualização 2026-12-09 (`20_developers_fixed`, `22_table_38_fixed`, base FIXED): authors distintos 74, 138, 53, 41 (soma 306; 284 por string idêntica entre projetos, ou seja, 22 strings repetidas entre projetos); 15, 64, 25 e 13 só após o corte. A Seção 3.8 usa a contagem bruta e está marcada como provisória até esta decisão.
 - Alternativas: mapeamento manual login para nome; normalização por heurística; descartar bugs com assignee genérico; tratar desenvolvedores novos como cold-start.
 - Responsável: pesquisador.
 

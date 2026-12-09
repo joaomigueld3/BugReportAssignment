@@ -1,0 +1,39 @@
+Filtro FIXED (D10): 41062 -> 38925 linhas; 30781 -> 29383 bugs distintos.
+AVISO: contagem de authors distintos é BRUTA (provisória até o fechamento da D11).
+Corte cronológico 80% de report_time por projeto (bugs distintos FIXED), usado para medir desenvolvedores tardios.
+
+===== Rótulo: author (pares bug-author distintos, PROVISÓRIO pré-D11) =====
+   projeto  devs  mediana_bugs  max_bugs  devs_ate_5  devs_ate_10  top5_share  top10_share  devs_so_apos_corte  itens_pos_corte  itens_de_devs_nao_vistos  pct_nao_vistos
+      BIRT    74          25.5       727          23           28       0.371        0.606                  15             1369                        52           0.038
+Eclipse UI   138           3.0      1704          87           95       0.516        0.726                  64             1892                       216           0.114
+       JDT    53           2.0      1951          29           31       0.750        0.927                  25             1735                        48           0.028
+       SWT    41          12.0      1346          19           20       0.700        0.903                  13             1169                        81           0.069
+Número de desenvolvedores com >= k itens:
+       BIRT  Eclipse UI  JDT  SWT
+>=1      74         138   53   41
+>=5      53          55   24   23
+>=10     47          44   22   21
+>=20     41          35   18   19
+>=50     28          26   15   14
+>=100    21          19   12   11
+Soma de authors distintos por projeto (provisório): 306; união de strings idênticas entre os 4 projetos: 284.
+
+===== Rótulo: assignee (1 por bug, referência exploratória) =====
+   projeto  devs  mediana_bugs  max_bugs  devs_ate_5  devs_ate_10  top5_share  top10_share  devs_so_apos_corte  itens_pos_corte  itens_de_devs_nao_vistos  pct_nao_vistos
+      BIRT   132           6.5       376          64           74       0.249        0.435                  13             1332                        18           0.014
+Eclipse UI   168           5.0      1449          90          109       0.465        0.656                  17             1771                       125           0.071
+       JDT   148           3.0      1443          89          103       0.565        0.791                  31             1656                        66           0.040
+       SWT    97           2.0      1202          71           75       0.663        0.858                  14             1119                        67           0.060
+Número de desenvolvedores com >= k itens:
+       BIRT  Eclipse UI  JDT  SWT
+>=1     132         168  148   97
+>=5      70          85   61   27
+>=10     59          63   45   22
+>=20     52          45   30   18
+>=50     35          30   19   15
+>=100    24          18   14   13
+assignee excluindo contas genéricas (regex de 06): devs distintos por projeto: {'BIRT': 117, 'Eclipse UI': 146, 'JDT': 134, 'SWT': 86} ; bugs removidos: 1871
+
+Resultados:
+(fato) Contagens de authors são provisórias até a conclusão da D11 (identidades heterogêneas podem inflar o número de authors distintos).
+(fato) Sobre a população FIXED, a contagem bruta de authors caiu em Eclipse UI (143 -> 138), JDT (55 -> 53) e SWT (42 -> 41), permanecendo 74 em BIRT.

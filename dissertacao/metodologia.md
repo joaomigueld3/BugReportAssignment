@@ -38,6 +38,8 @@ AspectJ e Tomcat estão no dump mas ficam fora deste trabalho, por decisão de e
 
 Toda contagem deve distinguir linhas de `bug_id` distintos. A escolha da população-base entre as duas tabelas está aberta (D10).
 
+(atualização 2026-12-09) A D10 foi fechada: a base é `bug_commit` com chave (projeto, `bug_id`) e resolução FIXED, o que dá 29.383 bugs distintos em 38.925 linhas (BIRT 6.658, Eclipse UI 8.854, JDT 8.277, SWT 5.594) e 30.572 pares bug-author, com 1.398 bugs removidos dos 30.781 brutos (fato, 22). O filtro, no código, é status em maiúsculas terminando em " FIXED" (fato, leitura de `scripts/22_table_38_fixed.py`; o resultado de 29.383 coincide com o de `03_counts`). Os descritivos de período, desenvolvedores e texto para essa base estão em `resultados.md`, seção 10. Os anteriores (07, 08, 11) são sobre os 30.781 brutos.
+
 ## 5. Campo `importance` e os dois scores do Ramo B
 
 (fato, 05) Os 30.781 bugs distintos de `bug_commit` seguem, sem exceção, o padrão `P<1-5> <severidade>` com um espaço, conforme a regex `^P([1-5]) (blocker|critical|major|normal|minor|trivial|enhancement)$`. Zero nulos, zero vazios, zero fora do padrão. O valor é constante entre as linhas de um mesmo bug.

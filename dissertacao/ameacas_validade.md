@@ -101,3 +101,11 @@ Os números derivados delas carregam erro de classificação não quantificado.
 (fato, 14) O SQLite usado nas análises tem contagem e hash de conteúdo idênticos aos de uma restauração real em MySQL 8.0.12 nas 35 tabelas. A comparação usou floats com 6 casas e datetimes como texto.
 
 (não confirmado) Se a exportação original perdeu caracteres. Os dois leitores viram os mesmos bytes, logo uma perda seria anterior ao arquivo e invisível a esta verificação.
+
+### A14. Contagem de desenvolvedores provisória (atualização 2026-12-09)
+
+(fato, 20, 22) Na base FIXED da D10, os authors distintos são 74 (BIRT), 138 (UI), 53 (JDT) e 41 (SWT), somando 306 por projeto e 284 por string idêntica entre projetos. (fato, 06) Os identificadores de `author` misturam nomes completos e logins. (inferência) A contagem pode superestimar pessoas, e a ameaça A9 (espaço de classes pequeno em SWT e JDT) é medida sobre esse número. (não confirmado) O número real de pessoas; depende da D11.
+
+(fato, 20) Sobre a base FIXED, a cauda e o cold start mudam pouco em relação a A10: authors só após o corte de 80% são 15, 64, 25 e 13, e os itens pós-corte de author nunca visto são 3,8%, 11,4%, 2,8% e 6,9%. Em Eclipse UI a fração sobe de 10,0% (bruto, 08) para 11,4%.
+
+(fato, 22) A base FIXED perde 1.398 bugs (4,54%) dos 30.781 brutos, com a maior perda relativa em Eclipse UI (570 bugs, 6,05%). (inferência) Quem usar os números brutos de 07, 08 e 11 deve saber que eles não descrevem a base da D10.

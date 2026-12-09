@@ -78,3 +78,7 @@ Para não serem confundidos com lacunas:
 - Variância efetiva dos scores de prioridade e severidade entre desenvolvedores.
 - Validação manual das três heurísticas de classificação (A12).
 - Qualquer treino, avaliação ou comparação numérica com resultados publicados.
+
+### C10. Descritivos calculados sobre a população bruta, refeitos sobre FIXED (2026-12-09)
+
+Os scripts 07, 08 e 11 foram executados antes da D10 e descrevem os 30.781 bugs brutos de `bug_commit`, não a base decidida (29.383 bugs FIXED). Não houve erro de conta, mas a população estava desalinhada com a decisão. Os scripts 19, 20 e 21 refazem os três cálculos sobre FIXED e o 22 consolida a tabela da Seção 3.8. Mudanças medidas: authors distintos de UI 143 para 138, JDT 55 para 53, SWT 42 para 41; mediana de bugs por author em SWT de 10 para 12; `report_time` máximo de UI de 2014-01-17 para 2014-01-06. Os números antigos permanecem nas seções 4, 5 e 8 de `resultados.md`, marcados como população bruta. O arquivo `qq` na raiz do repositório é um `git log` colado por engano, sem relação com a análise.

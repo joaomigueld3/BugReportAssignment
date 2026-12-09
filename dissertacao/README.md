@@ -17,3 +17,5 @@ Convenções, herdadas de `CLAUDE.md`:
 - Decisões de método pertencem ao pesquisador e ficam em `DECISIONS.md` com status aberta.
 
 Estado em 2026-10-14: cobre as etapas 1 a 13 da exploração (scripts 01 a 14). Nenhum modelo foi treinado ou avaliado.
+
+Atualização 2026-12-09: acrescenta a etapa 17 (scripts 19 a 22, descritivos sobre a população FIXED da D10), em `resultados.md` seção 10. Pendência de cobertura: os resultados da etapa 16 (script 18, EDA na base decidida: cold-start, pool de candidatos, deriva temporal, summary com prefixo `Bug <id>`) estão em `NOTES.md` e em `outputs/18_eda_base.txt`, mas ainda não foram reorganizados nos arquivos de `dissertacao/`.

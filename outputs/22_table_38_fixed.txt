@@ -1,0 +1,37 @@
+== 1. Contagens antes e depois de cada filtro (bug_commit -> FIXED -> pares bug-author) ==
+   projeto  linhas_brutas  bugs_brutos  linhas_fixed  bugs_fixed  removidos_nao_fixed  pares_bug_author  bugs_2mais_authors
+      BIRT           8913         6820          8713        6658                  162              6954                 256
+Eclipse UI          13090         9424         12079        8854                  570              9220                 334
+       JDT          10494         8620         10075        8277                  343              8525                 229
+       SWT           8565         5917          8058        5594                  323              5873                 244
+     TOTAL          41062        30781         38925       29383                 1398             30572                1063
+
+== 2. Tabela descritiva consolidada para a Seção 3.8 (população FIXED, D10) ==
+NOTA: `authors_bruto_pre_D11` e estatísticas derivadas por author são PROVISÓRIAS até o fechamento da D11.
+            projeto  bugs_fixed     authors_bruto_pre_D11  bugs_por_author_med  bugs_por_author_max          periodo_report ultimo_commit  summary_vazio  desc_vazia_n desc_vazia_pct
+               BIRT        6658                        74                 25.5                  727 2005-06-14 a 2013-12-06    2013-12-19              0          1758          26.4%
+         Eclipse UI        8854                       138                  3.0                 1704 2001-10-10 a 2014-01-06    2014-01-17              0          1756          19.8%
+                JDT        8277                        53                  2.0                 1951 2001-10-10 a 2014-01-03    2014-01-14              0          1245          15.0%
+                SWT        5594                        41                 12.0                 1346 2002-02-19 a 2014-01-17    2014-01-17              0          1243          22.2%
+TOTAL / CONSOLIDADO       29383 306 (soma) / 284 (únicos)                  5.0                 1951 2001-10-10 a 2014-01-17    2014-01-17              0          6002          20.4%
+
+== 3. Bugs distintos por ano de report_time (população FIXED) ==
+project  BIRT  Eclipse UI   JDT  SWT  TOTAL
+ano                                        
+2001        0         168   296    0    464
+2002        0         644  1135  513   2292
+2003        0         462  1155  555   2172
+2004        0        1121  1147  630   2898
+2005      624        1041  1258  716   3639
+2006     1494        1016   930  491   3931
+2007     1634        1025   739  532   3930
+2008     1283         679   537  660   3159
+2009     1181         707   361  601   2850
+2010      372        1006   296  333   2007
+2011       15         445   187  215    862
+2012       19         314   138  229    700
+2013       36         225    97  112    470
+2014        0           1     1    7      9
+
+Rastreabilidade: gerado por scripts/22_table_38_fixed.py a partir de data/interim/bugs.sqlite (validado contra MySQL 8.0 em 01b_verify_mysql.py).
+Consistente com scripts/18_eda_base.py, 19_period_fixed.py, 20_developers_fixed.py e 21_text_fixed.py.
