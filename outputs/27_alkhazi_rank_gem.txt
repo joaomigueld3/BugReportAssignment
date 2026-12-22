@@ -1,0 +1,116 @@
+# Editado por: Gemini | Data: 2026-12-19 19:28
+=== 27_alkhazi_rank_gem: Treinamento LinearSVC Pareado Simétrico (L2R+, L2R e Ablação por Família) ===
+Estimador: LinearSVC(loss='hinge', fit_intercept=False, dual=True, max_iter=10000, random_state=20261210) | Grade C: [0.001, 0.01, 0.1, 1.0, 10.0]
+
+== 1. Portão 4a: Teste unitário sintético da transformação pareada simétrica ==
+Diferença absoluta da perda hinge (simétrica vs canônica): 1.421e-14 | n_iter: 136/10000 | cos(w_hat, w_true): 0.9974 | MRR sintético: 1.0000
+STATUS PORTÃO 4a: APROVADO.
+
+== 2. Consultas e pares de treino por projeto (split='train') ==
+   projeto  consultas_treino_em_C  consultas_validas  excluidas_sem_pos  excluidas_sem_neg  pares_treino  rotulo_mais1  rotulo_menos1
+      BIRT                   5307               5132                170                  5        239779        119890         119889
+Eclipse UI                   6982               6522                460                  0        203592        101796         101796
+       JDT                   6542               6335                206                  1        104263         52132          52131
+       SWT                   4469               4321                147                  1         63318         31659          31659
+
+== 3. Busca em grade na validação (critério: MRR sobre todos os bugs de validação) ==
+   projeto variante      C  val_MRR  n_iter  convergiu
+      BIRT     L2R+  0.001 0.552627      10       True
+      BIRT     L2R+  0.010 0.560556      12       True
+      BIRT     L2R+  0.100 0.560730      34       True
+      BIRT     L2R+  1.000 0.561087     228       True
+      BIRT     L2R+ 10.000 0.561622    4274       True
+      BIRT      L2R  0.001 0.525407      11       True
+      BIRT      L2R  0.010 0.528517      12       True
+      BIRT      L2R  0.100 0.539872      96       True
+      BIRT      L2R  1.000 0.538558     255       True
+      BIRT      L2R 10.000 0.537744    2304       True
+Eclipse UI     L2R+  0.001 0.689161      11       True
+Eclipse UI     L2R+  0.010 0.690589      25       True
+Eclipse UI     L2R+  0.100 0.685718      83       True
+Eclipse UI     L2R+  1.000 0.669716     480       True
+Eclipse UI     L2R+ 10.000 0.667191    7790       True
+Eclipse UI      L2R  0.001 0.662020      12       True
+Eclipse UI      L2R  0.010 0.679581      13       True
+Eclipse UI      L2R  0.100 0.686331      69       True
+Eclipse UI      L2R  1.000 0.685495     448       True
+Eclipse UI      L2R 10.000 0.687103    2037       True
+       JDT     L2R+  0.001 0.703804      13       True
+       JDT     L2R+  0.010 0.715238      14       True
+       JDT     L2R+  0.100 0.723289      93       True
+       JDT     L2R+  1.000 0.727939     955       True
+       JDT     L2R+ 10.000 0.727395    9104       True
+       JDT      L2R  0.001 0.692895      11       True
+       JDT      L2R  0.010 0.713547      23       True
+       JDT      L2R  0.100 0.718478      36       True
+       JDT      L2R  1.000 0.721155     398       True
+       JDT      L2R 10.000 0.721216    1995       True
+       SWT     L2R+  0.001 0.544160      10       True
+       SWT     L2R+  0.010 0.564217      19       True
+       SWT     L2R+  0.100 0.573096     110       True
+       SWT     L2R+  1.000 0.570720    1646       True
+       SWT     L2R+ 10.000 0.571018   10000      False
+       SWT      L2R  0.001 0.525893      11       True
+       SWT      L2R  0.010 0.543757      12       True
+       SWT      L2R  0.100 0.577133      84       True
+       SWT      L2R  1.000 0.582075    1205       True
+       SWT      L2R 10.000 0.581282    6866       True
+
+== 4. Portão 4b: Modelos selecionados e verificação de convergência ==
+   projeto variante  C_escolhido  val_MRR  n_iter  convergiu
+      BIRT     L2R+        10.00 0.561622    4274       True
+      BIRT      L2R         0.10 0.539872      96       True
+Eclipse UI     L2R+         0.01 0.690589      25       True
+Eclipse UI      L2R        10.00 0.687103    2037       True
+       JDT     L2R+         1.00 0.727939     955       True
+       JDT      L2R        10.00 0.721216    1995       True
+       SWT     L2R+         0.10 0.573096     110       True
+       SWT      L2R         1.00 0.582075    1205       True
+STATUS PORTÃO 4b: APROVADO (n_iter_ < max_iter e 0 ConvergenceWarning em todos os modelos selecionados).
+
+== 5. Ablação diagnóstica leave-one-family-out na validação (referência: L2R+ completo) ==
+Nota: delta_val_MRR = val_MRR(variante) - val_MRR(L2R+_completo). Valores negativos indicam queda ao remover a família.
+Nota: esta ablação usa exclusivamente o split 'val' e substitui a leitura de magnitude |w| como importância.
+   projeto        variante  n_atributos  C_escolhido  val_MRR  delta_val_MRR  n_iter  convergiu
+      BIRT   L2R+_completo           11       10.000 0.561622       0.000000    4274       True
+      BIRT  sem_phi9_phi13            6        0.100 0.546670      -0.014952      39       True
+      BIRT       sem_phi14           10        0.010 0.550908      -0.010714      15       True
+      BIRT       sem_phi18           10        0.100 0.557757      -0.003865      40       True
+      BIRT sem_phi19_phi22            7        0.100 0.539872      -0.021750      96       True
+Eclipse UI   L2R+_completo           11        0.010 0.690589       0.000000      25       True
+Eclipse UI  sem_phi9_phi13            6        0.001 0.664556      -0.026033      12       True
+Eclipse UI       sem_phi14           10        0.010 0.683174      -0.007415      16       True
+Eclipse UI       sem_phi18           10        0.010 0.694689       0.004100      15       True
+Eclipse UI sem_phi19_phi22            7       10.000 0.687103      -0.003486    2037       True
+       JDT   L2R+_completo           11        1.000 0.727939       0.000000     955       True
+       JDT  sem_phi9_phi13            6        0.010 0.719082      -0.008857      13       True
+       JDT       sem_phi14           10        0.010 0.659993      -0.067946      32       True
+       JDT       sem_phi18           10       10.000 0.716063      -0.011876    4629       True
+       JDT sem_phi19_phi22            7       10.000 0.721216      -0.006723    1995       True
+       SWT   L2R+_completo           11        0.100 0.573096       0.000000     110       True
+       SWT  sem_phi9_phi13            6        0.001 0.546675      -0.026421      10       True
+       SWT       sem_phi14           10        1.000 0.566220      -0.006876    1211       True
+       SWT       sem_phi18           10        0.100 0.571981      -0.001115      86       True
+       SWT sem_phi19_phi22            7        1.000 0.582075       0.008979    1205       True
+
+== 6. Coeficientes lineares w de L2R+ (11 atributos; listados na ordem dos atributos) ==
+Aviso: com atributos colineares (phi9..phi12 e phi19..phi22) e escala min-max por consulta, |w| não mede importância.
+[BIRT] phi9=+0.8390, phi10=+1.4596, phi11=+0.7318, phi12=+0.1622, phi13=+0.2144, phi14=+1.8117, phi18=+1.4516, phi19=-0.0257, phi20=+0.2741, phi21=-0.0500, phi22=+0.6219
+[Eclipse UI] phi9=+0.5437, phi10=+0.5152, phi11=+0.4638, phi12=+0.3158, phi13=+0.4386, phi14=+1.2653, phi18=+0.3485, phi19=+0.1603, phi20=+0.2162, phi21=-0.0415, phi22=+0.3646
+[JDT] phi9=+1.0765, phi10=+1.3989, phi11=+0.1618, phi12=+0.4141, phi13=+0.6101, phi14=+2.3417, phi18=+1.5435, phi19=+0.4685, phi20=+0.1823, phi21=-0.2194, phi22=+0.3349
+[SWT] phi9=+0.6362, phi10=+1.0862, phi11=+0.6930, phi12=+0.0268, phi13=+0.6333, phi14=+1.4526, phi18=+0.4487, phi19=+0.1747, phi20=+0.1804, phi21=-0.8128, phi22=+0.6880
+
+== 7. Coeficientes lineares w de L2R (7 atributos; listados na ordem dos atributos) ==
+[BIRT] phi9=+0.9816, phi10=+1.4942, phi11=+0.8266, phi12=+0.2614, phi13=+0.1154, phi14=+1.6553, phi18=+1.0557
+[Eclipse UI] phi9=+1.1360, phi10=+1.5276, phi11=+0.2556, phi12=+0.2242, phi13=+0.4591, phi14=+2.3774, phi18=+1.1782
+[JDT] phi9=+1.3137, phi10=+2.0732, phi11=+0.0310, phi12=+0.2433, phi13=+0.9478, phi14=+2.5456, phi18=+1.5883
+[SWT] phi9=+0.6663, phi10=+1.6076, phi11=+0.4350, phi12=-0.1552, phi13=+0.7903, phi14=+1.6532, phi18=+0.5938
+
+== 8. Artefatos de escores gravados em data/interim/ ==
+- data/interim/alkhazi_scores_val.parquet (115136 linhas, 1101.7 KB)
+- data/interim/alkhazi_scores_test.parquet (145422 linhas, 1359.3 KB)
+- data/interim/alkhazi_l2r_scores_val.parquet (115136 linhas, 1096.1 KB)
+- data/interim/alkhazi_l2r_scores_test.parquet (145422 linhas, 1349.6 KB)
+
+Tempo total de execução: 67.96s
+[Auditoria PII] Verificados 3856 nomes/identificadores brutos e regex de e-mail: 0 e-mails pessoais, 0 nomes reais encontrados.

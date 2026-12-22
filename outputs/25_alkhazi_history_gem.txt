@@ -1,0 +1,101 @@
+# Editado por: Gemini | Data: 2026-12-19 00:54
+=== 25_alkhazi_history_gem: Indexação Histórica, Pré-processamento e TF-IDF (Alkhazi et al., 2020) ===
+Escopo D16: 11 atributos estritamente temporais (phi9..phi14, phi18, phi19..phi22) | Semente: 20261210
+Base de entrada (somente leitura): data/interim/e301_base.sqlite
+Stopwords NLTK (local .venv/nltk_data): 198 termos em inglês
+
+== 1. Auditoria de contagens antes e depois de deduplicações ==
+[bugs (e301_base.sqlite)] Total: 29383 linhas, 29383 bug_id distintos | BIRT: 6658L/6658B, Eclipse UI: 8854L/8854B, JDT: 8277L/8277B, SWT: 5594L/5594B
+[bug_commits bruto (e301_base.sqlite)] Total: 38541 linhas, 29383 bug_id distintos | BIRT: 8351L/6658B, Eclipse UI: 12074L/8854B, JDT: 10069L/8277B, SWT: 8047L/5594B
+[bug_authors (e301_base.sqlite)] Total: 30569 linhas, 29383 bug_id distintos | BIRT: 6954L/6658B, Eclipse UI: 9220L/8854B, JDT: 8525L/8277B, SWT: 5870L/5594B
+[dev_bug_history (dedup project, author_pseudo, bug_id)] Total: 30569 linhas, 29383 bug_id distintos | BIRT: 6954L/6658B, Eclipse UI: 9220L/8854B, JDT: 8525L/8277B, SWT: 5870L/5594B
+[Auditoria dedup (project, commit)] Conflitos: author_pseudo=0, commit_time=0, log=0, files=0
+[dev_commit_history (dedup project, commit)] Total: 37078 linhas | BIRT: 7626L, Eclipse UI: 11899L, JDT: 9763L, SWT: 7790L
+[dev_file_first_touch (project, author_pseudo, file_name)] Total: 48338 linhas | BIRT: 12922L, Eclipse UI: 19739L, JDT: 10951L, SWT: 4726L
+
+== 2. Cobertura de bug_commits.files (delimitador '\n') e logs ==
+   projeto  commits_unicos  commits_com_files  pct_files  commits_caminho_com_espaco  arqs_unicos_proj  java_unicos_proj  pares_dev_arq
+      BIRT            7626               7626     1.0000                          11              7568              4878          12922
+Eclipse UI           11899              11897     0.9998                        6346              9272              6522          19739
+       JDT            9763               9763     1.0000                        3064              5269              4807          10951
+       SWT            7790               7781     0.9988                        7566              2070              1759           4726
+
+   projeto  devs_ativos  commits_unicos  logs_nao_vazios  pct_logs  med_bugs_por_dev  med_commits_por_dev
+      BIRT           67            7626             7626       1.0              38.0                 41.0
+Eclipse UI          134           11899            11899       1.0               3.0                  3.0
+       JDT           52            9763             9763       1.0               2.5                  3.0
+       SWT           38            7790             7790       1.0              18.5                 20.5
+
+== 3. Pré-processamento NLTK/Porter e extração de arquivos (phi18) ==
+Pré-processamento concluído em 12.17s | Tamanho do cache Porter Stemmer: 106018 formas únicas
+Bugs com 0 tokens pós-pré-processamento: 0/29383 | Logs com 0 tokens pós-pré-processamento: 0/37078
+
+== 4. Cobertura da regex de phi18 por projeto ==
+Regex explícita: (?<![A-Za-z0-9_])([A-Z][A-Za-z0-9_]*\.java)\b
+Regex qualificada (>=2 segmentos de pacote -> Classe.java): (?<![A-Za-z0-9_.])(?:[a-z][a-z0-9_]*\.){2,}([A-Z][A-Za-z0-9_]*)(?![A-Za-z0-9_])
+   projeto  bugs  bugs_com_extracao  pct_com_extracao  bugs_com_match_proj  pct_com_match_proj  arqs_extraidos  arqs_match_proj  prec_match_proj
+      BIRT  6658                818            0.1229                  711              0.1068           14889             5418           0.3639
+Eclipse UI  8854               1531            0.1729                 1374              0.1552           20317             8579           0.4223
+       JDT  8277               1705            0.2060                 1296              0.1566           25069             5440           0.2170
+       SWT  5594                879            0.1571                  791              0.1414            8485             3610           0.4255
+
+== 5. TF-IDF por projeto (Eq. 1: IDF = log(N / DF), sem suavização e sem +1) ==
+   projeto          val_inicio  docs_fit_bugs  docs_fit_logs  N_fit  vocab  idf_min  idf_med  idf_max  bug_nnz  log_nnz  oov_val_test  bugs_vec_nulo  logs_vec_nulo
+      BIRT 2009-03-18 02:52:32           5326           5909  11235  19657   0.8904   9.3268   9.3268   238739    86592        0.0521              0              0
+Eclipse UI 2010-03-10 15:06:47           7083           9155  16238  27665   0.7417   9.6951   9.6951   322772    92292        0.0429              0              0
+       JDT 2007-11-29 06:30:10           6621           7406  14027  28083   1.6124   9.5487   9.5487   335907    69613        0.0428              1              6
+       SWT 2009-05-25 00:08:26           4475           6047  10522  34168   1.5627   9.2612   9.2612   239218    38414        0.0624              0              1
+Vetorização TF-IDF e gravação esparsa concluídas em 16.15s
+
+== 6. Amostra de 20 bug reports para conferência manual da regex de phi18 (semente 20261210) ==
+Estratificação: 5 bug reports por projeto (4 com extração não vazia e 1 sem extração).
+Conteúdo estrito: apenas projeto, bug_id, split, contagens e nomes de arquivo extraídos (sem texto livre).
+01. [BIRT] bug_id=104630 (train) | extraidos=1 (match_proj=0): DB2Driver.java
+02. [BIRT] bug_id=177720 (train) | extraidos=19 (match_proj=3): Action.java, ActionContributionItem.java, ClassCastException.java, DelegatingMethodAccessorImpl.java, Display.java, EclipseAppHandle.java, EclipseAppLauncher.java, EclipseStarter.java, EventTable.java, ExportSampleReportAction.java, IDEApplication.java, Main.java, Method.java, NativeMethodAccessorImpl.java, PlatformUI.java, Realm.java, SampleReportsEntry.java, Widget.java, Workbench.java
+03. [BIRT] bug_id=131857 (train) | extraidos=3 (match_proj=0): DataSetPage.java, DataSourcePage.java, ScalarParameterPage.java
+04. [BIRT] bug_id=115584 (train) | extraidos=15 (match_proj=1): DelegatingMethodAccessorImpl.java, Display.java, EclipseStarter.java, EventTable.java, IDEApplication.java, Main.java, Method.java, NativeMethodAccessorImpl.java, NullPointerException.java, PlatformActivator.java, PlatformUI.java, ReportPage.java, TypedListener.java, Widget.java, Workbench.java
+05. [BIRT] bug_id=258636 (train) | extraidos=0 (match_proj=0): (nenhum)
+06. [Eclipse UI] bug_id=280087 (train) | extraidos=36 (match_proj=12): AbstractEList.java, BasicNotifierImpl.java, BusyIndicator.java, Button.java, ClassCastException.java, Composite.java, DelegatingMethodAccessorImpl.java, Display.java, EclipseAppHandle.java, EclipseAppLauncher.java, EclipseStarter.java, EcoreEList.java, IDEApplication.java, IViewPartTest.java, IWorkbenchPartTest.java, JUnit3TestReference.java, Main.java, Method.java, NativeMethodAccessorImpl.java, NotifyingListImpl.java, PartRenderer.java, Perspective.java, PlatformUI.java, Realm.java, RemotePluginTestRunner.java, RemoteTestRunner.java, RunnableLock.java, SWTPartFactory.java, Synchronizer.java, TestCase.java, TestExecution.java, TestResult.java, TestSuite.java, UITestApplication.java, Workbench.java, WorkbenchPage.java
+07. [Eclipse UI] bug_id=70882 (train) | extraidos=1 (match_proj=1): EnablementDialog.java
+08. [Eclipse UI] bug_id=66653 (train) | extraidos=25 (match_proj=10): Action.java, ActionContributionItem.java, Composite.java, Control.java, DelegatingMethodAccessorImpl.java, Dialog.java, Display.java, EclipseStarter.java, EventTable.java, IDEApplication.java, Main.java, Method.java, NativeMethodAccessorImpl.java, NullPointerException.java, OS.java, OpenPreferencesAction.java, PlatformActivator.java, PlatformUI.java, PreferenceDialog.java, Shell.java, TypedListener.java, Widget.java, Window.java, Workbench.java, WorkbenchPreferenceDialog.java
+09. [Eclipse UI] bug_id=36813 (train) | extraidos=1 (match_proj=1): MultiEditorInput.java
+10. [Eclipse UI] bug_id=54057 (train) | extraidos=0 (match_proj=0): (nenhum)
+11. [JDT] bug_id=164105 (train) | extraidos=8 (match_proj=4): CheckConditionsOperation.java, Checks.java, ExtractMethodAnalyzer.java, ExtractMethodRefactoring.java, ModalContext.java, NullPointerException.java, WorkbenchRunnableAdapter.java, Workspace.java
+12. [JDT] bug_id=308898 (test) | extraidos=1 (match_proj=0): String.java
+13. [JDT] bug_id=19097 (train) | extraidos=1 (match_proj=0): OS.java
+14. [JDT] bug_id=30888 (train) | extraidos=19 (match_proj=3): Action.java, ActionContributionItem.java, ArrayList.java, BootLoader.java, CodeTemplateBlock.java, DelegatingMethodAccessorImpl.java, Display.java, EventTable.java, IndexOutOfBoundsException.java, InternalBootLoader.java, Main.java, Method.java, NativeMethodAccessorImpl.java, OpenPreferencesAction.java, TreeListDialogField.java, TypedListener.java, Widget.java, Window.java, Workbench.java
+15. [JDT] bug_id=24709 (train) | extraidos=0 (match_proj=0): (nenhum)
+16. [SWT] bug_id=174180 (train) | extraidos=10 (match_proj=10): Display.java, FillLayout.java, MouseEvent.java, MouseMoveListener.java, Point.java, SWT.java, Shell.java, Table.java, TableColumn.java, TableItem.java
+17. [SWT] bug_id=27644 (train) | extraidos=27 (match_proj=7): AbstractElementListSelectionDialog.java, ActionContributionItem.java, BootLoader.java, BusyIndicator.java, Control.java, DelegatingMethodAccessorImpl.java, Display.java, EclipseRuntimeLauncher.java, EditorPane.java, EditorWorkbook.java, EventTable.java, InternalBootLoader.java, JavaApplicationLauncher.java, LaunchRunner.java, Method.java, NativeMethodAccessorImpl.java, OS.java, OpenTypeAction.java, PluginAction.java, SelectionDialog.java, TypeSelectionDialog.java, TypedListener.java, WWinPluginAction.java, Widget.java, Window.java, Workbench.java, WorkbenchWindow.java
+18. [SWT] bug_id=218502 (train) | extraidos=36 (match_proj=9): Action.java, ActionContributionItem.java, Browser.java, BusyIndicator.java, Command.java, DelegatingMethodAccessorImpl.java, Display.java, EclipseAppHandle.java, EclipseAppLauncher.java, EclipseStarter.java, EventTable.java, GraphicsPlanControl.java, HandlerProxy.java, HandlerService.java, IDEApplication.java, Library.java, Main.java, Method.java, Mozilla.java, NativeMethodAccessorImpl.java, ParameterizedCommand.java, Perspective.java, PlanView.java, PlatformUI.java, Realm.java, SWT.java, SWTError.java, ShowViewHandler.java, ShowViewMenu.java, SlaveHandlerService.java, UnsatisfiedLinkError.java, ViewReference.java, Widget.java, Workbench.java, WorkbenchPage.java, WorkbenchPartReference.java
+19. [SWT] bug_id=290216 (val) | extraidos=2 (match_proj=2): SWT_AWT.java, Shell.java
+20. [SWT] bug_id=421045 (test) | extraidos=0 (match_proj=0): (nenhum)
+
+== 7. Artefatos intermediários gravados em data/interim/ ==
+- data/interim/alkhazi_bugs.parquet (1162.7 KB)
+- data/interim/alkhazi_dev_bug_history.parquet (1383.3 KB)
+- data/interim/alkhazi_dev_commit_history.parquet (1234.0 KB)
+- data/interim/alkhazi_dev_file_first_touch.parquet (635.4 KB)
+- data/interim/alkhazi_tfidf_birt_bug_raw.npz (858.6 KB)
+- data/interim/alkhazi_tfidf_birt_bug_norm.npz (1966.2 KB)
+- data/interim/alkhazi_tfidf_birt_log_raw.npz (234.7 KB)
+- data/interim/alkhazi_tfidf_birt_log_norm.npz (668.9 KB)
+- data/interim/alkhazi_tfidf_birt_vocab.json (655.8 KB)
+- data/interim/alkhazi_tfidf_eclipse_ui_bug_raw.npz (1282.0 KB)
+- data/interim/alkhazi_tfidf_eclipse_ui_bug_norm.npz (2737.5 KB)
+- data/interim/alkhazi_tfidf_eclipse_ui_log_raw.npz (269.7 KB)
+- data/interim/alkhazi_tfidf_eclipse_ui_log_norm.npz (707.7 KB)
+- data/interim/alkhazi_tfidf_eclipse_ui_vocab.json (935.9 KB)
+- data/interim/alkhazi_tfidf_jdt_bug_raw.npz (1306.9 KB)
+- data/interim/alkhazi_tfidf_jdt_bug_norm.npz (2822.0 KB)
+- data/interim/alkhazi_tfidf_jdt_log_raw.npz (220.9 KB)
+- data/interim/alkhazi_tfidf_jdt_log_norm.npz (567.4 KB)
+- data/interim/alkhazi_tfidf_jdt_vocab.json (935.6 KB)
+- data/interim/alkhazi_tfidf_swt_bug_raw.npz (922.5 KB)
+- data/interim/alkhazi_tfidf_swt_bug_norm.npz (1909.8 KB)
+- data/interim/alkhazi_tfidf_swt_log_raw.npz (123.8 KB)
+- data/interim/alkhazi_tfidf_swt_log_norm.npz (291.5 KB)
+- data/interim/alkhazi_tfidf_swt_vocab.json (1153.9 KB)
+
+Tempo total de execução: 68.48s
+[Auditoria PII] Verificados 3856 nomes/identificadores brutos e regex de e-mail: 0 e-mails pessoais, 0 nomes reais encontrados.

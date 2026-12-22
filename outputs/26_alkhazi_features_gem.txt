@@ -1,0 +1,61 @@
+# Editado por: Gemini | Data: 2026-12-19 19:27
+=== 26_alkhazi_features_gem: Extração Esparsa dos 11 Atributos (D16) e Auditoria Anti-Vazamento ===
+Escopo D16: phi9, phi10, phi11, phi12, phi13, phi14, phi18, phi19, phi20, phi21, phi22 | Escala: min-max por consulta em C(b) | Semente: 20261210
+Regra temporal estrita (D6): commit_time < report_time(b) e exclusão do próprio (project, bug_id) / commits de b
+phi13: janela [t_b - 365d, t_b) | phi14: mês = 30 dias
+
+== 0. Diagnóstico anti-self-leak (commits do próprio bug_id anteriores a report_time) ==
+split       train  val  test
+project                     
+BIRT            6    0     1
+Eclipse UI     51    2     5
+JDT            40    0     1
+SWT            35    0     3
+Total de pares (bug, author) em C(b) afetados e corrigidos (exclusão explícita): 144
+
+== 1. Pares candidatos processados por projeto ==
+   projeto  pares_candidatos  bugs_com_candidatos  positivos  pares_self_excluidos  tempo_s
+      BIRT            315469                 6639       6727                     7    38.13
+Eclipse UI            333226                 8753       8467                    58    42.33
+       JDT            150578                 8198       8117                    41    24.40
+       SWT             94908                 5588       5645                    38    14.87
+Total de pares: 894181 | Tempo de cálculo bruto: 121.53s
+
+== 2. Estatísticas dos 11 atributos brutos (pré-escala, todos os 894.181 pares) ==
+atributo  pct_zeros   media    q50      q90      q99   maximo
+    phi9     0.0814  0.1557 0.1087   0.3557   0.7835   1.0000
+   phi10     0.0814  0.0266 0.0194   0.0573   0.1285   0.7821
+   phi11     0.0814  3.3869 0.5531   8.8278  40.9953 203.8799
+   phi12     0.0814  0.0803 0.0395   0.1705   0.7275   0.9494
+   phi13     0.4369 29.3672 2.0000 106.0000 274.0000 456.0000
+   phi14     0.0000  0.4011 0.1250   1.0000   1.0000   1.0000
+   phi18     0.9653  0.0939 0.0000   0.0000   3.0000  31.0000
+   phi19     0.2862  0.0736 0.0435   0.1912   0.3897   1.0000
+   phi20     0.2862  0.0074 0.0035   0.0184   0.0591   0.5579
+   phi21     0.2862  1.1067 0.1009   2.9397  14.9140 143.3062
+   phi22     0.2862  0.0291 0.0144   0.0775   0.1813   0.7082
+
+== 3. Portão 3: Auditoria anti-vazamento temporal e anti-self-leak (semente 20261210) ==
+[Amostra aleatória] Pares auditados: 200 | Eventos futuros (>= report_time): 0 | Eventos do próprio bug_id: 0 | Divergências (> 1e-10): 0 | Erro absoluto máximo: 0.000e+00
+[Exaustiva self-commit] Pares auditados: 144 | Eventos futuros (>= report_time): 0 | Eventos do próprio bug_id: 0 | Divergências (> 1e-10): 0 | Erro absoluto máximo: 0.000e+00 | Tempo total auditoria: 4.03s
+[Verificação global] Pares com self-commit anterior a report_time em C(b): 144 | Recalculados com exclusão explícita de bug_id e commits de b: 144 | Restantes sem exclusão: 0
+STATUS PORTÃO 3: APROVADO (0 eventos futuros, 0 eventos do próprio (project, bug_id), igualdade exata nos 200 pares aleatórios e em todos os pares com commit anterior ao report_time).
+
+== 4. Estatísticas pós-normalização min-max por consulta em C(b) ==
+atributo  pct_zeros  pct_uns  media    q50    q90
+    phi9     0.0922   0.0338 0.3451 0.2734 0.8184
+   phi10     0.0922   0.0326 0.3091 0.2548 0.6727
+   phi11     0.0922   0.0326 0.1424 0.0363 0.4420
+   phi12     0.0922   0.0326 0.3526 0.2858 0.8089
+   phi13     0.4464   0.0327 0.1399 0.0080 0.5204
+   phi14     0.0586   0.3256 0.3818 0.0844 1.0000
+   phi18     0.9653   0.0104 0.0199 0.0000 0.0000
+   phi19     0.2865   0.0327 0.2530 0.1558 0.6930
+   phi20     0.2865   0.0325 0.1840 0.0864 0.5300
+   phi21     0.2865   0.0325 0.1240 0.0153 0.4134
+   phi22     0.2865   0.0325 0.2142 0.1100 0.6109
+Normalização min-max por consulta concluída em 1.17s
+
+Artefato gravado: data/interim/alkhazi_features.parquet (894181 linhas, 49.18 MB)
+Tempo total de execução: 136.30s
+[Auditoria PII] Verificados 3856 nomes/identificadores brutos e regex de e-mail: 0 e-mails pessoais, 0 nomes reais encontrados.

@@ -1,6 +1,8 @@
+<!-- Editado por: Gemini | Data: 2026-12-19 19:33 -->
+
 # NOTES: análise exploratória (HybridBugRank)
 
-Data da execução: 2026-10-06. Rótulos: **(fato)** medido pelo script citado; **(inferência)**; **(não confirmado)**. Saídas completas em `outputs/NN_*.txt`, geradas por `scripts/NN_*.py`. Reexecução do zero: `scripts/run_all.sh` (cerca de 45 s).
+Data da execução: 2026-10-06. Rótulos: **(fato)** medido pelo script citado; **(inferência)**; **(não confirmado)**. Saídas completas em `outputs/NN_*.txt`, geradas por `scripts/NN_*.py`. Reexecução do zero: `scripts/run_all.py` (cerca de 45 s no WSL, 3 a 4 min no Windows; antes era `run_all.sh`, ver `AMBIENTE_WINDOWS.md`).
 
 ## Proveniência do dump
 
@@ -232,4 +234,103 @@ Ver `DECISIONS.md`. Pendências desta etapa: população-base, resolução de id
 ## Observações operacionais
 
 - `outputs/` contém só contagens agregadas. Nenhum nome de desenvolvedor aparece; a lista de contas genéricas contém endereços de caixas de componente (ex.: `Birt-Data-inbox@eclipse.org`), que não são pessoais.
-- Dependências instaladas (rede só para isso): `py7zr`, `pandas`, `numpy` em `.venv/`.
+- Dependências instaladas (rede só para isso): `py7zr`, `pandas` (`2.2.3`), `numpy` (`2.2.4`), `scikit-learn` (`1.10.0`), `scipy` (`1.18.1`), `nltk` (`3.10.4` + `stopwords` em `.venv/nltk_data`), `pyarrow` (`26.0.1`) em `.venv/`.
+
+## Etapa 23 e 24 (concluída): preparação experimental (D11 e E3.01)
+
+**Feito.**
+- Criado `PLAN.md` com o protocolo consolidado da fase experimental (`DECISIONS.md` D1 a D18) e atualizado `CLAUDE.md` para apontar o `PLAN.md` após o encerramento da fase exploratória (`01_` a `22_`).
+- **D11 fechada e executada (`scripts/23_d11_identities_gem.py`):** gerados `28` pares candidatos (`BIRT 18`, `Eclipse UI 4`, `JDT 1`, `SWT 5`) em `data/interim/d11_proposals.csv`. Após revisão e aprovação pelo pesquisador em `2026-12-15` (`15` fusões aprovadas: `BIRT 7`, `Eclipse UI 4`, `JDT 1`, `SWT 3`; `13` pares rejeitados), `--apply` reduziu `306` strings brutas de `author` para `291` `canonical_author` (`BIRT 67`, `Eclipse UI 134`, `JDT 52`, `SWT 38`) e gravou `data/interim/d11_author_map.csv` e `outputs/23_d11_identities_applied_gem.txt` (`0` nomes reais completos).
+- **E3.01 definitiva concluída (`scripts/24_e301_build_base_gem.py`):** gerados `data/interim/e301_base.sqlite`, `data/interim/e301_splits.csv` e `outputs/24_e301_build_base_gem.txt` (`0` PII). Contagens medidas: `29.383` bugs `FIXED` (`BIRT 6.658`, `Eclipse UI 8.854`, `JDT 8.277`, `SWT 5.594`), `38.541` commits deduplicados (`0` conflitos de `canonical_author` ou `commit_time`), `30.569` positivos em `bug_authors` (`BIRT 6.954`, `Eclipse UI 9.220`, `JDT 8.525`, `SWT 5.870`) e `894.181` pares candidatos `C(b)` (`BIRT 315.469`, `Eclipse UI 333.226`, `JDT 150.578`, `SWT 94.908`), com `0` vazamentos temporais.
+- **Dependências e D16:** instaladas `scikit-learn 1.10.0`, `scipy 1.18.1`, `nltk 3.10.4` (com `stopwords` em `.venv/nltk_data`, `198` palavras em inglês) e `pyarrow 26.0.1` preservando `pandas 2.2.3` e `numpy 2.2.4`; atualizado `requirements.txt`. Registrada em `DECISIONS.md` a reversão da D16 para `11` atributos estritamente temporais.
+
+## Etapa 25 (Bloco 1 da replicação de Alkhazi et al., 2020): indexação histórica e TF-IDF (`25_alkhazi_history_gem.py`)
+
+**Feito.**
+- Implementado e executado `scripts/25_alkhazi_history_gem.py` em modo estritamente somente leitura sobre `data/interim/e301_base.sqlite` (`uri=True, ?mode=ro`), com validação de consistência contra `data/interim/e301_splits.csv` e tempo total de execução de `17,82 s` (Intel G4560).
+- Gravados `24` artefatos intermediários em `data/interim/alkhazi_*` (`4` tabelas `.parquet` pseudonimizadas com `author_pseudo` e `20` arquivos TF-IDF esparsos `.npz` + vocabulário `.json` para os `4` projetos) e o relatório agregado `outputs/25_alkhazi_history_gem.txt` (`0` e-mails pessoais e `0` nomes reais auditados contra `3.856` identificadores).
+
+**Resultados medidos (`outputs/25_alkhazi_history_gem.txt`).**
+- (fato) Deduplicação de `bug_commits` (`38.541` linhas) por `(project, commit)` produziu `37.078` commits únicos (`BIRT 7.626`, `Eclipse UI 11.899`, `JDT 9.763`, `SWT 7.790`), com `0` conflitos de `author_pseudo`, `commit_time`, `log` ou `files`. O histórico bug-desenvolvedor (`dev_bug_history`) tem exatamente `30.569` linhas (igual a `bug_authors`).
+- (fato) Separação de `bug_commits.files` estritamente por `\n` (nunca por espaço, pois `6.346` commits em Eclipse UI e `7.566` em SWT contêm espaços nos caminhos) produziu `48.338` triplas únicas `(project, author_pseudo, file_name)`.
+- (fato) Pré-processamento NLTK/Porter (`198` stopwords em `.venv/nltk_data`, cache de `106.018` formas únicas, `5,70 s`): `0` bugs e `0` logs vazios pós-pré-processamento.
+- (fato) TF-IDF por projeto pela Eq. 1 (`log(N / DF)` natural, sem suavização e sem `+1`) ajustado estritamente antes do primeiro `report_time` da validação: `BIRT` (`N_fit=11.235`, vocab `19.657`, OOV val/teste `5,21%`), `Eclipse UI` (`N_fit=16.238`, vocab `27.665`, OOV `4,29%`), `JDT` (`N_fit=14.027`, vocab `28.083`, OOV `4,28%`, `1` bug e `6` logs pós-corte totalmente OOV), `SWT` (`N_fit=10.522`, vocab `34.168`, OOV `6,24%`, `1` log pós-corte totalmente OOV).
+- (fato) Regex de $\phi_{18}$ (Opção 2 aprovada pelo pesquisador em `2026-12-19`: `[A-Z][A-Za-z0-9_]*\.java` + qualificados com `>= 2` segmentos de pacote convertidos para `Classe.java`): cobertura de extração por projeto de `12,29%` (BIRT), `17,29%` (Eclipse UI), `20,60%` (JDT) e `15,71%` (SWT); bugs com ao menos `1` arquivo presente em `bug_commits.files` do projeto: `10,68%`, `15,52%`, `15,66%` e `14,14%`. A exigência de inicial maiúscula eliminou `860` fragmentos truncados de quebras de linha de stack traces (ex.: os `5` fragmentos de SWT `bug_id=27644`) ao custo de apenas `3` interfaces XPCOM em SWT (`0,01%` da base).
+
+**Itens pendentes / próximo passo.**
+- (fato) Portão de conferência da regex de $\phi_{18}$ concluído com adoção da Opção 2; Bloco 2 executado na Etapa 26.
+
+## Etapa 26 (Bloco 2 da replicação de Alkhazi et al., 2020): extração dos 11 atributos e auditoria anti-vazamento (`26_alkhazi_features_gem.py`)
+
+**Feito.**
+- Implementado e executado `scripts/26_alkhazi_features_gem.py` em modo somente leitura sobre `data/interim/e301_base.sqlite` (`?mode=ro`) e os artefatos esparsos `data/interim/alkhazi_*`, com tempo total de `165,95 s` (Intel G4560).
+- Gravados `data/interim/alkhazi_features.parquet` (`894.181` linhas, `49,19 MB`) e o relatório agregado `outputs/26_alkhazi_features_gem.txt` (`0` e-mails pessoais e `0` nomes reais auditados contra `3.856` identificadores).
+
+**Resultados medidos (`outputs/26_alkhazi_features_gem.txt`).**
+- (fato) Pares candidatos processados: `894.181` (`BIRT 315.469`, `Eclipse UI 333.226`, `JDT 150.578`, `SWT 94.908`), totalizando `28.956` positivos em `C(b)`.
+- (fato) Fração de zeros pré-escala nos `894.181` pares: `8,14%` em $\phi_9$ a $\phi_{12}$, `43,69%` em $\phi_{13}$, `0,00%` em $\phi_{14}$, `96,53%` em $\phi_{18}$ e `28,62%` em $\phi_{19}$ a $\phi_{22}$.
+- (fato) **Portão 3 (auditoria anti-vazamento em `200` pares sorteados, semente `20261210`):** `0` eventos com `commit_time >= report_time(b)`, `0` divergências acima de `1e-10` e erro absoluto máximo de `0.000e+00` (`7,26 s`). Portão aprovado.
+- (fato) Normalização *min-max* por consulta em `C(b)` concluída em `1,55 s`, sem `NaN`/`Inf` e sem saturação monotônica (`pct_uns` entre `3,25%` e `3,38%` em $\phi_9$–$\phi_{13}$ e $\phi_{19}$–$\phi_{22}$).
+
+**Próximo passo.**
+- Bloco 3 executado na Etapa 27.
+
+## Etapa 27 (Bloco 3 da replicação de Alkhazi et al., 2020): treino `LinearSVC` pareado simétrico (`27_alkhazi_rank_gem.py`)
+
+**Feito.**
+- Implementado e executado `scripts/27_alkhazi_rank_gem.py` (`48,31 s` no Intel G4560), gravando escores no contrato `(project, bug_id, candidate_pseudo, score)` em `data/interim/alkhazi_scores_{val,test}.parquet` (`L2R+`) e `data/interim/alkhazi_l2r_scores_{val,test}.parquet` (`L2R`), e relatório agregado `outputs/27_alkhazi_rank_gem.txt` (`0` PII).
+
+**Resultados medidos (`outputs/27_alkhazi_rank_gem.txt`).**
+- (fato) **Portão 4a (teste unitário sintético):** diferença absoluta entre a perda *hinge* pareada simétrica e a canônica igual a `1.421e-14`, `n_iter = 136/10000`, `cos(w_hat, w_true) = 0,9974` e `MRR = 1,0000`. Aprovado.
+- (fato) Pares de treino gerados (`split='train'`, peso `1 / (|P_b| * |N_b|)`, alternância determinística de sinal): `BIRT 239.779` (`5.132` consultas válidas; `170` sem positivo e `5` sem negativo), `Eclipse UI 203.592` (`6.522`; `460` sem positivo), `JDT 104.263` (`6.335`; `206` sem positivo e `1` sem negativo), `SWT 63.318` (`4.321`; `147` sem positivo e `1` sem negativo).
+- (fato) **Portão 4b (seleção por `MRR` na validação e convergência):** todos os `8` modelos selecionados convergiram com `n_iter_ < 10000` e `0` `ConvergenceWarning`:
+  - `BIRT`: `L2R+` `C=10.0` (`val_MRR=0,5614`, `n_iter=2067`) vs `L2R` `C=1.0` (`0,5413`, `n_iter=149`).
+  - `Eclipse UI`: `L2R+` `C=0.01` (`val_MRR=0,6899`, `n_iter=18`) vs `L2R` `C=0.10` (`0,6859`, `n_iter=48`).
+  - `JDT`: `L2R+` `C=1.0` (`val_MRR=0,7291`, `n_iter=535`) vs `L2R` `C=1.0` (`0,7216`, `n_iter=156`).
+  - `SWT`: `L2R+` `C=0.10` (`val_MRR=0,5743`, `n_iter=235`) vs `L2R` `C=10.0` (`0,5832`, `n_iter=7401`).
+- (fato) Nos `4` projetos, $\phi_{14}$ (recência) recebeu o maior peso absoluto em `L2R+` (`+1,8109`, `+1,2636`, `+2,3345`, `+1,4569`).
+
+**Próximo passo.**
+- Bloco 4 executado na Etapa 28.
+
+## Etapa 28 (Bloco 4 da replicação de Alkhazi et al., 2020): avaliação no teste e Portão 5 (`28_alkhazi_eval_gem.py`)
+
+**Feito.**
+- Implementado e executado `scripts/28_alkhazi_eval_gem.py` (`2,80 s`), gravando `data/interim/alkhazi_rr_test.parquet` (`2.940` linhas, `29,0 KB`) e `outputs/28_alkhazi_eval_gem.txt` (`0` PII).
+
+**Resultados medidos (`outputs/28_alkhazi_eval_gem.txt`).**
+- (fato) **Portão 5 (sanidade `L2R+ > Random` em `top-1` nos 4 projetos):** aprovado em todos os projetos:
+  - `BIRT` (`666` bugs, `12` sem positivo em `C(b)`): `L2R+` `top-1=0,4159` (`IC 95% [0,3784, 0,4535]`), `top-3=0,6967`, `MRR=0,5794` (`[0,5502, 0,6082]`), `Acc@5=0,7868`, `Acc@10=0,8769`; `L2R` `MRR=0,5403`; `Random` `top-1=0,0150`, `MRR=0,0776`.
+  - `Eclipse UI` (`886` bugs, `101` sem positivo em `C(b)`): `L2R+` `top-1=0,4255` (`[0,3928, 0,4594]`), `top-3=0,6501`, `MRR=0,5611` (`[0,5349, 0,5878]`), `Acc@5=0,7404`, `Acc@10=0,8149`; `L2R` `MRR=0,5475`; `Random` `top-1=0,0113`, `MRR=0,0586`.
+  - `JDT` (`828` bugs, `47` sem positivo em `C(b)`): `L2R+` `top-1=0,5097` (`[0,4758, 0,5435]`), `top-3=0,8720`, `MRR=0,6899` (`[0,6662, 0,7134]`), `Acc@5=0,9263`, `Acc@10=0,9408`; `L2R` `MRR=0,6825`; `Random` `top-1=0,0543`, `MRR=0,1602`.
+  - `SWT` (`560` bugs, `13` sem positivo em `C(b)`): `L2R+` `top-1=0,4625` (`[0,4214, 0,5036]`), `top-3=0,7482`, `MRR=0,6285` (`[0,5985, 0,6596]`), `Acc@5=0,8643`, `Acc@10=0,9554`; `L2R` `MRR=0,6257`; `Random` `top-1=0,0321`, `MRR=0,1378`.
+- (fato) Ablação interna `L2R+` vs `L2R` (ganho das mensagens de commit $\phi_{19}$–$\phi_{22}$ no teste): `BIRT` (`ΔMRR=+0,0391`, `p=1,24e-10`), `Eclipse UI` (`ΔMRR=+0,0136`, `p=1,01e-04`), `JDT` (`ΔMRR=+0,0074`, `p=0,2195`) e `SWT` (`ΔMRR=+0,0028`, `p=0,2938`).
+
+**Estado da frente Alkhazi (D16/D17):** execução inicial concluída (superada após correção de *self-leak* na Etapa 29 abaixo).
+
+## Etapa 29 (reexecução corrigida pós-auditoria independente do Claude, `2026-12-19`)
+
+**Feito.**
+- Aplicadas as correções técnicas dos itens 1.1, 1.2 e 1.3 de `Gemini/Replicacao_Alkhazi_2020/Claude/avaliacao_replicacao_alkhazi_gemini.md` em `scripts/26_`, `27_` e `28_alkhazi_*_gem.py` (sincronizados por SHA-256 com `Gemini/Replicacao_Alkhazi_2020/`).
+- Removida a cópia duplicada `Gemini/plano_replicacao_alkhazi_gem.md`; caminho canônico único fixado em `Gemini/Replicacao_Alkhazi_2020/planos/plano_replicacao_alkhazi_gem.md` (`PLAN.md` §4 e `DECISIONS.md` D16).
+- Atualizados `PLAN.md` (§2.5 exceção do `TF-IDF` pré-validação intra-treino; §4 status concluído) e `DECISIONS.md` (D6 regra `bug_id != b` anti-*self-leak*; D18 adição do rank-biserial pareado).
+
+**Resultados reexecutados (`outputs/26_` a `28_alkhazi_*_gem.txt`, todos com `0` PII).**
+- (fato, `26_alkhazi_features_gem.txt`, `136,30 s`, `49,18 MB`) Excluídos `bug_id == b` em `dev_bug_history` e *commits* vinculados a `(project, b)` em `dev_commit_history` e `phi18` (`144` pares em `C(b)` afetados: `BIRT 6/0/1`, `Eclipse UI 51/2/5`, `JDT 40/0/1`, `SWT 35/0/3`). Portão 3 aprovado: `0` eventos futuros, `0` eventos do próprio `bug_id`, `0` divergências acima de `1e-10` e erro absoluto máximo `0.000e+00` tanto na amostra aleatória (`200` pares) quanto na auditoria exaustiva de *self-commit* (`144` pares); `144/144` pares recalculados globalmente.
+- (fato, `27_alkhazi_rank_gem.txt`, `67,96 s`) Portões 4a e 4b aprovados (`0` `ConvergenceWarning` nos `8` modelos selecionados): `BIRT` (`L2R+ C=10.0, val_MRR=0,561622`; `L2R C=0.10, 0,539872`), `Eclipse UI` (`L2R+ C=0.01, 0,690589`; `L2R C=10.0, 0,687103`), `JDT` (`L2R+ C=1.0, 0,727939`; `L2R C=10.0, 0,721216`), `SWT` (`L2R+ C=0.10, 0,573096`; `L2R C=1.0, 0,582075`). Ablação diagnóstica *leave-one-family-out* na validação (`Δval_MRR`):
+  - `BIRT`: `sem_phi9_phi13=-0,014952`, `sem_phi14=-0,010714`, `sem_phi18=-0,003865`, `sem_phi19_phi22=-0,021750`.
+  - `Eclipse UI`: `sem_phi9_phi13=-0,026033`, `sem_phi14=-0,007415`, `sem_phi18=+0,004100`, `sem_phi19_phi22=-0,003486`.
+  - `JDT`: `sem_phi9_phi13=-0,008857`, `sem_phi14=-0,067946`, `sem_phi18=-0,011876`, `sem_phi19_phi22=-0,006723`.
+  - `SWT`: `sem_phi9_phi13=-0,026421`, `sem_phi14=-0,006876`, `sem_phi18=-0,001115`, `sem_phi19_phi22=+0,008979`.
+- (fato, `28_alkhazi_eval_gem.txt`, `5,91 s`, `29,0 KB`) Portão 5 aprovado (`L2R+ > Random` em `top-1` nos quatro projetos por `39,94` a `45,42 p.p.`). Métricas de teste `L2R+`:
+  - `BIRT`: `top-1=0,4144 [0,3769, 0,4520]`, `top-3=0,6967`, `MRR=0,5789 [0,5496, 0,6076]`, `Acc@5=0,7883`, `Acc@10=0,8769`.
+  - `Eclipse UI`: `top-1=0,4255 [0,3928, 0,4583]`, `top-3=0,6501`, `MRR=0,5609 [0,5344, 0,5877]`, `Acc@5=0,7404`, `Acc@10=0,8149`.
+  - `JDT`: `top-1=0,5085 [0,4746, 0,5435]`, `top-3=0,8720`, `MRR=0,6893 [0,6660, 0,7117]`, `Acc@5=0,9263`, `Acc@10=0,9408`.
+  - `SWT`: `top-1=0,4679 [0,4268, 0,5107]`, `top-3=0,7482`, `MRR=0,6308 [0,6006, 0,6610]`, `Acc@5=0,8643`, `Acc@10=0,9554`.
+- (fato, `28_alkhazi_eval_gem.txt`) Ablação interna `L2R+` vs `L2R` (família diagnóstica de `4` testes, Holm interno, *bootstrap* `10.000x`):
+  - `BIRT`: `ΔMRR=+0,0369 [0,0243, 0,0501]`, `p_Holm=2,4985e-08`, `V/D/E=152/88/426 (64,0%)`, `rb_sem=0,4316`, `rb_com=0,1790`, `Cliff=0,0503`.
+  - `Eclipse UI`: `ΔMRR=+0,0159 [0,0064, 0,0259]`, `p_Holm=3,5276e-04`, `V/D/E=154/113/619 (69,9%)`, `rb_sem=0,2716`, `rb_com=0,0893`, `Cliff=0,0211`.
+  - `JDT`: `ΔMRR=+0,0083 [-0,0007, 0,0176]`, `p_Holm=2,6232e-01`, `V/D/E=53/48/727 (87,8%)`, `rb_sem=0,1710`, `rb_com=0,0132`, `Cliff=0,0131`.
+  - `SWT`: `ΔMRR=+0,0055 [-0,0093, 0,0203]`, `p_Holm=2,6232e-01`, `V/D/E=112/79/369 (65,9%)`, `rb_sem=0,0994`, `rb_com=0,0891`, `Cliff=0,0087`.
+
+**Estado da frente Alkhazi (D16/D17):** concluída, auditada e corrigida (pronta para integração na avaliação conjunta `E6.01`).
