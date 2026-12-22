@@ -1,0 +1,42 @@
+[bruto] BIRT: 8913 linhas, 6820 bug_id distintos
+[bruto] Eclipse UI: 13090 linhas, 9424 bug_id distintos
+[bruto] JDT: 10494 linhas, 8620 bug_id distintos
+[bruto] SWT: 8565 linhas, 5917 bug_id distintos
+[FIXED] BIRT: 8713 linhas, 6658 bug_id distintos, 74 authors brutos
+[FIXED] Eclipse UI: 12079 linhas, 8854 bug_id distintos, 138 authors brutos
+[FIXED] JDT: 10075 linhas, 8277 bug_id distintos, 53 authors brutos
+[FIXED] SWT: 8058 linhas, 5594 bug_id distintos, 41 authors brutos
+
+Projeto BIRT: 74 -> 67 authors canônicos (7 grupos fundidos).
+  Grupo fundido -> dev_9e934203: ['dev_9e934203', 'dev_406ba184']
+  Grupo fundido -> dev_33aecdc8: ['dev_33aecdc8', 'dev_328930d1']
+  Grupo fundido -> dev_ad211101: ['dev_ad211101', 'dev_6fcfc60c']
+  Grupo fundido -> dev_2c1833cf: ['dev_2c1833cf', 'dev_3309aec6']
+  Grupo fundido -> dev_14bf8d4e: ['dev_14bf8d4e', 'dev_eb0b8202']
+  Grupo fundido -> dev_b9c71ce1: ['dev_b9c71ce1', 'dev_a9c4d756']
+  Grupo fundido -> dev_e882ed2c: ['dev_e882ed2c', 'dev_a8cd8c70']
+
+Projeto Eclipse UI: 138 -> 134 authors canônicos (4 grupos fundidos).
+  Grupo fundido -> dev_367fad8a: ['dev_5ffce83d', 'dev_367fad8a']
+  Grupo fundido -> dev_dead8625: ['dev_73cc109b', 'dev_dead8625']
+  Grupo fundido -> dev_eb2e78e9: ['dev_093dfae0', 'dev_eb2e78e9']
+  Grupo fundido -> dev_d5b804c1: ['dev_d5b804c1', 'dev_86dacf96']
+
+Projeto JDT: 53 -> 52 authors canônicos (1 grupos fundidos).
+  Grupo fundido -> dev_32a8e01a: ['dev_32a8e01a', 'dev_23b7f2aa']
+
+Projeto SWT: 41 -> 38 authors canônicos (3 grupos fundidos).
+  Grupo fundido -> dev_3a45dbd0: ['dev_913bc8b5', 'dev_3a45dbd0']
+  Grupo fundido -> dev_a3e65344: ['dev_a3e65344', 'dev_4ef635d6']
+  Grupo fundido -> dev_93307005: ['dev_d331f556', 'dev_93307005']
+
+== Resumo D11 aplicada ==
+     projeto  authors_antes  authors_depois  grupos_fundidos  perfis_absorvidos
+        BIRT             74              67                7                  7
+  Eclipse UI            138             134                4                  4
+         JDT             53              52                1                  1
+         SWT             41              38                3                  3
+TOTAL (soma)            306             291               15                 15
+
+[PII check] Nomes reais completos encontrados na saída versionada: 0
+Mapa definitivo gravado em data/interim/d11_author_map.csv (306 linhas).

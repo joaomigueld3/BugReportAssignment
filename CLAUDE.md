@@ -1,6 +1,8 @@
+<!-- Editado por: Gemini | Data: 2026-12-15 09:47 -->
+
 # CLAUDE.md: contexto da análise exploratória (HybridBugRank)
 
-Este arquivo orienta o Claude Code na fase de exploração do dataset da dissertação de mestrado em Engenharia da Computação. Leia-o inteiro antes de qualquer comando. Se algo aqui contradisser o que os dados mostram, os dados prevalecem e a contradição deve ser reportada.
+Este arquivo orienta a execução no repositório da dissertação de mestrado em Engenharia da Computação. Leia-o inteiro antes de qualquer comando. A fase exploratória (scripts `01_` a `22_`) foi encerrada; a fase experimental segue `PLAN.md` e `DECISIONS.md`. Se algo aqui contradisser o que os dados mostram, os dados prevalecem e a contradição deve ser reportada.
 
 ## 1. Papel e regras de conduta
 
@@ -11,7 +13,7 @@ Regras:
 1. Não invente. Se o dado não confirma uma afirmação, escreva "não confirmado" e diga o que faltou para confirmar.
 2. Tudo o que vem do README do dataset é hipótese até o dump confirmar. Isso vale em especial para o schema da seção 3.
 3. Separe sempre fato medido (com a consulta que o produziu), inferência e suposição. Rotule cada um.
-4. Não proponha nem execute treino de modelos nesta fase.
+4. A fase exploratória (`01_` a `22_`) foi encerrada; treino e avaliação de modelos seguem exclusivamente o protocolo definido em `PLAN.md` e `DECISIONS.md`.
 5. Relatórios em português, em prosa técnica, sem travessão no texto corrido. Tabelas pequenas são bem-vindas.
 
 ## 2. Contexto mínimo do projeto
@@ -120,6 +122,6 @@ Entradas abertas iniciais:
 8. Teste de sanidade com `ExtractedFeatures.zip` e `SVMrank_Models.zip` do repositório: só tentar se as linhas mapearem para `bug_id` e o split for recuperável. Não verificado.
 9. Origem da diferença de contagem entre Alkhazi (22.416) e DevRanker (21.098).
 
-## 9. Fora de escopo nesta fase
+## 9. Fora de escopo
 
-Dataset Jira (existe um conjunto de CSVs de Jira no Project de pesquisa, mas não faz parte deste trabalho), GitBugs, treino ou avaliação de qualquer modelo, definição do gate e das variantes de ablação, implementação de baselines, e qualquer comparação numérica com resultados publicados.
+Dataset Jira (existe um conjunto de CSVs de Jira no Project de pesquisa, mas não faz parte deste trabalho), GitBugs, e qualquer comparação numérica direta contra tabelas publicadas sem reimplementação sob o protocolo comum de `PLAN.md`. A fase de exploração está concluída e a execução experimental segue `PLAN.md` e `DECISIONS.md`.

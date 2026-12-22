@@ -1,0 +1,54 @@
+[bruto] BIRT: 8913 linhas, 6820 bug_id distintos
+[bruto] Eclipse UI: 13090 linhas, 9424 bug_id distintos
+[bruto] JDT: 10494 linhas, 8620 bug_id distintos
+[bruto] SWT: 8565 linhas, 5917 bug_id distintos
+[FIXED] BIRT: 8713 linhas, 6658 bug_id distintos, 74 authors brutos
+[FIXED] Eclipse UI: 12079 linhas, 8854 bug_id distintos, 138 authors brutos
+[FIXED] JDT: 10075 linhas, 8277 bug_id distintos, 53 authors brutos
+[FIXED] SWT: 8058 linhas, 5594 bug_id distintos, 41 authors brutos
+
+[fato] Linhas FIXED com padrão de e-mail em author: 0; em assignee: 110
+
+Projeto BIRT: 74 authors brutos -> 18 pares candidatos propostos.
+ pair_id     pseudo_a  n_bugs_a     pseudo_b  n_bugs_b  same_top_assignee                           rules suggested_decision
+       1 dev_9e934203       396 dev_406ba184         1                  0       R2_substr;R3_init_surname  APPROVE_CANDIDATE
+       2 dev_33aecdc8         1 dev_328930d1        25                  1 R3_init_surname;R4_top_assignee  APPROVE_CANDIDATE
+       3 dev_ad211101        70 dev_6fcfc60c         2                  1 R3_init_surname;R4_top_assignee  APPROVE_CANDIDATE
+       4 dev_2c1833cf        63 dev_3309aec6         5                  1                 R3_init_surname  APPROVE_CANDIDATE
+       5 dev_14bf8d4e       397 dev_95dddb95         1                  0                 R3_init_surname  APPROVE_CANDIDATE
+       6 dev_14bf8d4e       397 dev_eb0b8202       135                  0      R1_norm_eq;R3_init_surname  APPROVE_CANDIDATE
+       7 dev_822a366a         9 dev_b9c71ce1         1                  0                       R2_substr  APPROVE_CANDIDATE
+       8 dev_822a366a         9 dev_a9c4d756       504                  0                       R2_substr  APPROVE_CANDIDATE
+       9 dev_743d054d       270 dev_b9c71ce1         1                  0                 R3_init_surname  APPROVE_CANDIDATE
+      10 dev_743d054d       270 dev_090f307d       102                  0                 R3_init_surname  APPROVE_CANDIDATE
+      11 dev_b9c71ce1         1 dev_a9c4d756       504                  1                       R2_substr  APPROVE_CANDIDATE
+      12 dev_b9c71ce1         1 dev_090f307d       102                  0                 R3_init_surname  APPROVE_CANDIDATE
+      13 dev_e882ed2c       286 dev_a8cd8c70         2                  1 R3_init_surname;R4_top_assignee  APPROVE_CANDIDATE
+      14 dev_c7625724         1 dev_7b4398d9        65                  1                 R4_top_assignee    CHECK_CAREFULLY
+      15 dev_7137d0b6       169 dev_4457ed1a       100                  0                   R_fuzzy(0.80)    CHECK_CAREFULLY
+      16 dev_494e2ffd       113 dev_0ba198cd        20                  0                   R_fuzzy(0.93)    CHECK_CAREFULLY
+      17 dev_67a26e51         1 dev_1c6f7dee       469                  0                   R_fuzzy(0.86)    CHECK_CAREFULLY
+      18 dev_95dddb95         1 dev_eb0b8202       135                  0                   R_fuzzy(0.91)    CHECK_CAREFULLY
+
+Projeto Eclipse UI: 138 authors brutos -> 4 pares candidatos propostos.
+ pair_id     pseudo_a  n_bugs_a     pseudo_b  n_bugs_b  same_top_assignee                      rules suggested_decision
+      19 dev_5ffce83d         1 dev_367fad8a        88                  0 R1_norm_eq;R3_init_surname  APPROVE_CANDIDATE
+      20 dev_73cc109b         1 dev_dead8625        15                  1            R3_init_surname  APPROVE_CANDIDATE
+      21 dev_093dfae0         1 dev_eb2e78e9         3                  1            R3_init_surname  APPROVE_CANDIDATE
+      22 dev_d5b804c1       104 dev_86dacf96         7                  1            R3_init_surname  APPROVE_CANDIDATE
+
+Projeto JDT: 53 authors brutos -> 1 pares candidatos propostos.
+ pair_id     pseudo_a  n_bugs_a     pseudo_b  n_bugs_b  same_top_assignee           rules suggested_decision
+      23 dev_32a8e01a         1 dev_23b7f2aa       323                  1 R4_top_assignee    CHECK_CAREFULLY
+
+Projeto SWT: 41 authors brutos -> 5 pares candidatos propostos.
+ pair_id     pseudo_a  n_bugs_a     pseudo_b  n_bugs_b  same_top_assignee           rules suggested_decision
+      24 dev_913bc8b5         1 dev_3a45dbd0        24                  1 R3_init_surname  APPROVE_CANDIDATE
+      25 dev_beb2d01e       176 dev_b5c3746d         1                  1 R4_top_assignee    CHECK_CAREFULLY
+      26 dev_a3e65344       730 dev_4ef635d6         1                  1 R3_init_surname  APPROVE_CANDIDATE
+      27 dev_d331f556         1 dev_93307005      1346                  0       R2_substr  APPROVE_CANDIDATE
+      28 dev_07b2fbaa       282 dev_32ab99fc         1                  1 R4_top_assignee    CHECK_CAREFULLY
+
+Total de pares candidatos gravados em data/interim/d11_proposals.csv: 28
+Ação pendente: pesquisador deve conferir e preencher coluna `approved` (0 ou 1) e executar --apply.
+[PII check] Nomes reais completos encontrados na saída versionada: 0

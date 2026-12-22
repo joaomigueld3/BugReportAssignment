@@ -1,0 +1,33 @@
+=== E3.01 EXECUÇÃO DEFINITIVA (identidades D11 aplicadas) ===
+[1. Bruto bug_commit] Total: 41062 linhas, 30781 bug_id distintos | BIRT: 8913L/6820B, Eclipse UI: 13090L/9424B, JDT: 10494L/8620B, SWT: 8565L/5917B
+[2. Pós-filtro FIXED (D10)] Total: 38925 linhas, 29383 bug_id distintos | BIRT: 8713L/6658B, Eclipse UI: 12079L/8854B, JDT: 10075L/8277B, SWT: 8058L/5594B
+[3. Pós-mapeamento D11] Total: 38925 linhas, 29383 bug_id distintos | BIRT: 8713L/6658B, Eclipse UI: 12079L/8854B, JDT: 10075L/8277B, SWT: 8058L/5594B
+[Auditoria commit] Pares (project, bug_id, commit) com >1 canonical_author: 0; com >1 commit_time: 0
+[4. Pós-deduplicação (project, bug_id, commit)] Total: 38541 linhas, 29383 bug_id distintos | BIRT: 8351L/6658B, Eclipse UI: 12074L/8854B, JDT: 10069L/8277B, SWT: 8047L/5594B
+[5. Tabela bug_authors (positivos D13)] Total: 30569 linhas, 29383 bug_id distintos | BIRT: 6954L/6658B, Eclipse UI: 9220L/8854B, JDT: 8525L/8277B, SWT: 5870L/5594B
+
+== Auditoria de splits e candidatos C(b) (D15, base FIXED) ==
+   projeto split  bugs       inicio_report          fim_report  cand_min  cand_med  cand_med_aritm  cand_max  sem_pos_em_C  pct_sem_pos_em_C  sem_pos_no_treino  pct_sem_pos_no_treino
+      BIRT train  5326 2005-06-14 12:53:05 2009-03-18 02:42:07         0      51.0            45.0        56           189            0.0355                  0                 0.0000
+      BIRT   val   666 2009-03-18 02:52:32 2009-08-20 05:27:31        56      56.0            56.3        57             1            0.0015                  7                 0.0105
+      BIRT  test   666 2009-08-20 23:06:52 2013-12-06 18:33:57        57      57.0            57.5        66            12            0.0180                 30                 0.0450
+Eclipse UI train  7083 2001-10-10 22:24:45 2010-03-10 13:58:01         0      32.0            30.4        54           561            0.0792                  0                 0.0000
+Eclipse UI   val   885 2010-03-10 15:06:47 2011-03-09 08:58:32        54      54.0            54.7        57            17            0.0192                 13                 0.0147
+Eclipse UI  test   886 2011-03-09 09:48:33 2014-01-06 00:19:24        57      68.0            78.7       134           101            0.1140                167                 0.1885
+       JDT train  6621 2001-10-10 22:51:58 2007-11-28 11:39:23         0      18.0            16.9        21           285            0.0430                  0                 0.0000
+       JDT   val   828 2007-11-29 06:30:10 2009-08-06 08:39:33        21      21.0            21.0        21            19            0.0229                  2                 0.0024
+       JDT  test   828 2009-08-06 08:46:06 2014-01-03 11:59:13        21      23.0            26.1        51            47            0.0568                 29                 0.0350
+       SWT train  4475 2002-02-19 12:28:51 2009-05-24 17:36:00         0      14.0            15.0        20           153            0.0342                  0                 0.0000
+       SWT   val   559 2009-05-25 00:08:26 2011-01-04 11:23:34        20      22.0            21.2        22            20            0.0358                  0                 0.0000
+       SWT  test   560 2011-01-04 13:13:22 2014-01-17 12:12:19        22      30.0            28.2        38            13            0.0232                 67                 0.1196
+
+== Auditoria anti-vazamento em C(b) ==
+   projeto  total_pares_candidatos  total_positivos_em_C  vazamentos_temporais
+      BIRT                  315469                  6727                     0
+Eclipse UI                  333226                  8467                     0
+       JDT                  150578                  8117                     0
+       SWT                   94908                  5645                     0
+
+Artefatos gravados:
+- data/interim/e301_base.sqlite (bugs=29383, bug_commits=38541, bug_authors=30569, candidates=894181)
+- data/interim/e301_splits.csv (29383 linhas)
