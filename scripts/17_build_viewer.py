@@ -103,5 +103,6 @@ q.oninput=()=>{page=0;draw()};if(sel)sel.onchange=()=>{page=0;draw()};draw()}
 show((location.hash||'#').slice(1)||items[0].k);
 </script></body></html>"""
 out = os.path.join(SAMP, "visualizador.html")
-open(out, "w", encoding="utf8").write(HTML.replace("__DATA__", data))
+with open(out, "w", encoding="utf8", newline="\n") as f:
+    f.write(HTML.replace("__DATA__", data))
 print(f"{out}: {os.path.getsize(out) / 1e6:.2f} MB; abas de texto={len(txt)}; abas de dados={len(tab)}")

@@ -106,13 +106,13 @@ o("bugs do CSV com report_time no dump:", len(rt), "| min:", rt.min(), "| max:",
 o("\n== Arquivos .dat (SVMrank) ==")
 for ap, suf in (("OurNewApproach", "New"), ("PreviousApproach", "Previous")):
     for k in (1, 2, 3):
-        lines = open(f"{Z}/SVMrank_Models/{ap}/SVMrank_Input/Fold{k}_{suf}.dat").read().splitlines()
+        lines = open(f"{Z}/SVMrank_Models/{ap}/SVMrank_Input/Fold{k}_{suf}.dat", encoding="utf-8").read().splitlines()
         q = [int(l.split()[1].split(":")[1]) for l in lines]
         d = ds[(ap, k)]
         o(f"{ap} fold{k}.dat: linhas={len(lines)}; qid igual ao CSV: {q == d.qid.tolist()}; ranks distintos: {sorted(set(int(l.split()[0]) for l in lines))}")
 for ap, suf in (("OurNewApproach", "New"), ("PreviousApproach", "Previous")):
     for k in (2, 3):
-        t = open(f"{Z}/SVMrank_Models/{ap}/TrainedOnFold{k}_{suf}.dat").read().splitlines()
+        t = open(f"{Z}/SVMrank_Models/{ap}/TrainedOnFold{k}_{suf}.dat", encoding="utf-8").read().splitlines()
         info = {l.split("#")[1].strip(): l.split("#")[0].strip() for l in t[1:10] if "#" in l}
         o(f"{ap} TrainedOnFold{k}: kernel={info.get('kernel type')} (0=linear), highest feature={info.get('highest feature index')}, training documents={info.get('number of training documents')}")
 o.save()

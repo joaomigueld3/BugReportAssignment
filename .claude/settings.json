@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/scripts/registro_sessao.sh\" inicio 2>/dev/null || true",
+            "command": "python \"${CLAUDE_PROJECT_DIR:-.}/scripts/registro_sessao.py\" inicio 2>/dev/null || true",
             "timeout": 15
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PROJECT_DIR:-.}/scripts/registro_sessao.sh\" fim 2>/dev/null || true",
+            "command": "python \"${CLAUDE_PROJECT_DIR:-.}/scripts/registro_sessao.py\" fim 2>/dev/null || true",
             "timeout": 30
           }
         ]

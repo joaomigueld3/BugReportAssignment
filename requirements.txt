@@ -1,0 +1,14 @@
+# Editado por: Gemini | Data: 2026-12-15 10:25
+# Dependências da análise exploratória e da preparação/modelagem clássica (scripts/). Python 3.10+.
+py7zr
+# pandas 3.x muda a formatação de inteiros/NaN nas tabelas impressas (ex.: 6658 vs 6658.0)
+# e as saídas versionadas em outputs/ foram geradas com pandas 2.x.
+pandas>=2.2,<3
+numpy<2.4
+# Dependências da fase experimental e replicações (autorizadas em 2026-12-15):
+scikit-learn
+scipy
+nltk
+pyarrow
+# Apenas para 14_verify_mysql.py (exige contêiner MySQL ativo):
+pymysql

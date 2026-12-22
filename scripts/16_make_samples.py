@@ -21,9 +21,11 @@ FEAT = os.path.join(ROOT, "data/interim/zips/ExtractedFeatures")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 os.makedirs(OUTDIR, exist_ok=True)
 if not os.path.exists(KEYF):
-    open(KEYF, "w").write(secrets.token_hex(32))
-    os.chmod(KEYF, 0o600)
-KEY = bytes.fromhex(open(KEYF).read().strip())
+    with open(KEYF, "w", encoding="ascii", newline="\n") as f:
+        f.write(secrets.token_hex(32))
+    if os.name != "nt":  # no Windows chmod só altera o bit somente-leitura; o ACL do perfil já restringe
+        os.chmod(KEYF, 0o600)
+KEY = bytes.fromhex(open(KEYF, encoding="ascii").read().strip())
 
 o = Out("16_make_samples")
 bc = load("bug_commit")
@@ -68,11 +70,11 @@ for c in ("reporter", "assignee", "author"):
 for c in ("summary", "description", "log"):
     sel[c] = sel[c].map(scrub)
 sel = sel.sort_values(["project", "bug_id", "id"])
-sel.to_csv(f"{OUTDIR}/bug_commit_sample.csv", index=False)
+sel.to_csv(f"{OUTDIR}/bug_commit_sample.csv", index=False, lineterminator="\n")
 selb = baf[[b in pick[p] for p, b in zip(baf.project, baf.bug_id)]].copy()
 for c in ("summary", "description"):
     selb[c] = selb[c].map(scrub)
-selb.sort_values(["project", "bug_id"]).to_csv(f"{OUTDIR}/bug_and_files_sample.csv", index=False)
+selb.sort_values(["project", "bug_id"]).to_csv(f"{OUTDIR}/bug_and_files_sample.csv", index=False, lineterminator="\n")
 o(f"\nbug_commit_sample.csv: {len(sel)} linhas, {sel.groupby('project').bug_id.nunique().to_dict()} bugs por projeto (semente {SEED})")
 o(f"bug_and_files_sample.csv: {len(selb)} linhas (bugs sorteados que existem em bug_and_files; {len(selb)} de {N_BUGS * 4})")
 
@@ -83,14 +85,14 @@ qs = set(rngf.choice(np.sort(q1), size=N_QUERIES, replace=False).tolist())
 for ap, d in feats.items():
     s = d[d.qid.isin(qs)].copy()
     s["dev"] = s.dev.map(P)
-    s.to_csv(f"{OUTDIR}/features_{ap}_fold1_sample.csv", index=False)
+    s.to_csv(f"{OUTDIR}/features_{ap}_fold1_sample.csv", index=False, lineterminator="\n")
     o(f"features_{ap}_fold1_sample.csv: {len(s)} linhas, {s.qid.nunique()} queries, {s.shape[1] - 4} features")
 
 o(f"\nTexto livre tratado: {stats['emails']} e-mails trocados por <email>, {stats['nomes']} nomes completos trocados por pseudônimo.")
 
 # ---- verificação de vazamento
 leak = 0
-for f in os.listdir(OUTDIR):
+for f in sorted(os.listdir(OUTDIR)):  # sorted: ordem estável entre sistemas
     if not f.endswith(".csv"):
         continue
     txt = open(os.path.join(OUTDIR, f), encoding="utf8").read()

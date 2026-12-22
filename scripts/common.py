@@ -2,9 +2,16 @@
 import os
 import re
 import sqlite3
+import sys
 
 import numpy as np
 import pandas as pd
+
+# No Windows o padrão de texto é cp1252 (e stdout redirecionado também). Força UTF-8
+# para que acentos e símbolos das saídas não quebrem nem mudem entre sistemas.
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(ROOT, "data/interim/bugs.sqlite")
@@ -56,5 +63,6 @@ class Out:
     def save(self):
         os.makedirs(os.path.join(ROOT, "outputs"), exist_ok=True)
         txt = "\n".join(self.buf) + "\n"
-        open(os.path.join(ROOT, "outputs", self.prefix + ".txt"), "w").write(txt)
+        with open(os.path.join(ROOT, "outputs", self.prefix + ".txt"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(txt)
         print(txt)

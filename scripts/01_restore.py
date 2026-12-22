@@ -15,6 +15,10 @@ import sys
 
 import py7zr
 
+for _s in (sys.stdout, sys.stderr):  # Windows: stdout redirecionado usa cp1252 por padrão
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data/raw/SQL_BugDatabase_Dump.7z")
 SQL = os.path.join(ROOT, "data/interim/SQL_BugDatabase_Dump.sql")
@@ -120,5 +124,7 @@ for t in tabs:
     nc = len(cur.execute(f'PRAGMA table_info("{t}")').fetchall())
     report.append(f"{t} | {n} | {nc}")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-open(OUT, "w").write("\n".join(report) + "\n")
+con.close()  # no Windows o arquivo fica bloqueado enquanto a conexão estiver aberta
+with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    f.write("\n".join(report) + "\n")
 print("\n".join(report))
