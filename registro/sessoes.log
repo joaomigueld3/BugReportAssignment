@@ -13,3 +13,287 @@
      M scripts/run_all.sh
     ?? outputs/14_alkhazi_filter.txt
   diff vs HEAD: 4 files changed, 43 insertions(+), 22 deletions(-)
+
+=== sessão 1f5d4d84 | fim em 2026-12-10 17:55:01 | HEAD ec5c0d2 -> ec5c0d2
+  arquivos tocados:
+    data/interim/zips/ExtractedFeatures/OurNewApproach/Fold1_New.csv
+    data/interim/zips/ExtractedFeatures/OurNewApproach/Fold2_New.csv
+    data/interim/zips/ExtractedFeatures/OurNewApproach/Fold3_New.csv
+    data/interim/zips/ExtractedFeatures/PreviousApproach/Fold1_Previous.csv
+    data/interim/zips/ExtractedFeatures/PreviousApproach/Fold2_Previous.csv
+    data/interim/zips/ExtractedFeatures/PreviousApproach/Fold3_Previous.csv
+    data/interim/zips/SVMrank_Models/OurNewApproach/SVMrank_Input/Fold1_New.dat
+    data/interim/zips/SVMrank_Models/OurNewApproach/SVMrank_Input/Fold2_New.dat
+    data/interim/zips/SVMrank_Models/OurNewApproach/SVMrank_Input/Fold3_New.dat
+    data/interim/zips/SVMrank_Models/OurNewApproach/TrainedOnFold2_New.dat
+    data/interim/zips/SVMrank_Models/OurNewApproach/TrainedOnFold3_New.dat
+    data/interim/zips/SVMrank_Models/PreviousApproach/SVMrank_Input/Fold1_Previous.dat
+    data/interim/zips/SVMrank_Models/PreviousApproach/SVMrank_Input/Fold2_Previous.dat
+    data/interim/zips/SVMrank_Models/PreviousApproach/SVMrank_Input/Fold3_Previous.dat
+    data/interim/zips/SVMrank_Models/PreviousApproach/TrainedOnFold2_Previous.dat
+    data/interim/zips/SVMrank_Models/PreviousApproach/TrainedOnFold3_Previous.dat
+    outputs/01_restore.txt
+    outputs/02_schema.txt
+    outputs/03_counts.txt
+    outputs/04_status.txt
+    outputs/05_importance.txt
+    outputs/06_label.txt
+    outputs/07_period.txt
+    outputs/08_developers.txt
+    outputs/09_interval.txt
+    outputs/10_leakage.txt
+    outputs/11_text.txt
+    outputs/12_commit_log.txt
+    outputs/13_features_sanity.txt
+    outputs/14_alkhazi_filter.txt
+    outputs/15_pii_scan.txt
+    outputs/16_make_samples.txt
+    outputs/18_eda_base.txt
+    outputs/19_period_fixed.txt
+    outputs/20_developers_fixed.txt
+    outputs/21_text_fixed.txt
+    outputs/22_table_38_fixed.txt
+    scripts/common.py
+  git status ao fim:
+     M .claude/settings.json
+     M DECISIONS.md
+     M NOTES.md
+     M scripts/01_restore.py
+     M scripts/13_features_sanity.py
+     M scripts/16_make_samples.py
+     M scripts/17_build_viewer.py
+     M scripts/common.py
+    D  scripts/registro_sessao.sh
+    D  scripts/run_all.sh
+    ?? .gitattributes
+    ?? AMBIENTE_WINDOWS.md
+    ?? docs/
+    ?? requirements.txt
+    ?? scripts/registro_sessao.py
+    ?? scripts/run_all.py
+    ?? setup.ps1
+  diff vs HEAD: 10 files changed, 80 insertions(+), 103 deletions(-)
+
+=== sessão ad1aa8cd | fim em 2026-12-12 20:17:03 | HEAD ec5c0d2 -> ec5c0d2
+  git status ao fim:
+     M .claude/settings.json
+     M DECISIONS.md
+     M NOTES.md
+     M registro/sessoes.log
+     M scripts/01_restore.py
+     M scripts/13_features_sanity.py
+     M scripts/16_make_samples.py
+     M scripts/17_build_viewer.py
+     M scripts/common.py
+    D  scripts/registro_sessao.sh
+    D  scripts/run_all.sh
+    ?? .gitattributes
+    ?? AMBIENTE_WINDOWS.md
+    ?? docs/
+    ?? requirements.txt
+    ?? scripts/registro_sessao.py
+    ?? scripts/run_all.py
+    ?? setup.ps1
+  diff vs HEAD: 11 files changed, 140 insertions(+), 103 deletions(-)
+
+=== sessão 1f5d4d84 | fim em 2026-12-15 15:51:12 | HEAD ec5c0d2 -> ec5c0d2
+  arquivos tocados:
+    data/interim/d11_author_map.csv
+    data/interim/d11_proposals.csv
+    data/interim/e301_splits.csv
+    outputs/23_d11_identities_applied_gem.txt
+    outputs/23_d11_identities_gem.txt
+    outputs/24_e301_build_base_gem.txt
+    scripts/23_d11_identities_gem.py
+    scripts/24_e301_build_base_gem.py
+    scripts/__pycache__/common.cpython-313.pyc
+  git status ao fim:
+     M .claude/settings.json
+     M CLAUDE.md
+     M DECISIONS.md
+     M NOTES.md
+     M registro/sessoes.log
+     M scripts/01_restore.py
+     M scripts/13_features_sanity.py
+     M scripts/16_make_samples.py
+     M scripts/17_build_viewer.py
+     M scripts/common.py
+    D  scripts/registro_sessao.sh
+    D  scripts/run_all.sh
+    ?? .gitattributes
+    ?? AMBIENTE_WINDOWS.md
+    ?? PLAN.md
+    ?? docs/
+    ?? outputs/23_d11_identities_applied_gem.txt
+    ?? outputs/23_d11_identities_gem.txt
+    ?? outputs/24_e301_build_base_gem.txt
+    ?? requirements.txt
+    ?? scripts/23_d11_identities_gem.py
+    ?? scripts/24_e301_build_base_gem.py
+    ?? scripts/registro_sessao.py
+    ?? scripts/run_all.py
+    ?? setup.ps1
+  diff vs HEAD: 12 files changed, 181 insertions(+), 108 deletions(-)
+
+=== sessão 1f5d4d84 | fim em 2026-12-17 19:04:26 | HEAD ec5c0d2 -> ec5c0d2
+  git status ao fim:
+     M .claude/settings.json
+     M CLAUDE.md
+     M DECISIONS.md
+     M NOTES.md
+     M registro/sessoes.log
+     M scripts/01_restore.py
+     M scripts/13_features_sanity.py
+     M scripts/16_make_samples.py
+     M scripts/17_build_viewer.py
+     M scripts/common.py
+    D  scripts/registro_sessao.sh
+    D  scripts/run_all.sh
+    ?? .gitattributes
+    ?? AMBIENTE_WINDOWS.md
+    ?? PLAN.md
+    ?? docs/
+    ?? outputs/23_d11_identities_applied_gem.txt
+    ?? outputs/23_d11_identities_gem.txt
+    ?? outputs/24_e301_build_base_gem.txt
+    ?? requirements.txt
+    ?? scripts/23_d11_identities_gem.py
+    ?? scripts/24_e301_build_base_gem.py
+    ?? scripts/registro_sessao.py
+    ?? scripts/run_all.py
+    ?? setup.ps1
+  diff vs HEAD: 12 files changed, 220 insertions(+), 108 deletions(-)
+
+=== sessão 1f5d4d84 | fim em 2026-12-18 21:18:56 | HEAD ec5c0d2 -> ec5c0d2
+  arquivos tocados:
+    data/interim/alkhazi_bugs.parquet
+    data/interim/alkhazi_dev_bug_history.parquet
+    data/interim/alkhazi_dev_commit_history.parquet
+    data/interim/alkhazi_dev_file_first_touch.parquet
+    data/interim/alkhazi_tfidf_birt_bug_norm.npz
+    data/interim/alkhazi_tfidf_birt_bug_raw.npz
+    data/interim/alkhazi_tfidf_birt_log_norm.npz
+    data/interim/alkhazi_tfidf_birt_log_raw.npz
+    data/interim/alkhazi_tfidf_birt_vocab.json
+    data/interim/alkhazi_tfidf_eclipse_ui_bug_norm.npz
+    data/interim/alkhazi_tfidf_eclipse_ui_bug_raw.npz
+    data/interim/alkhazi_tfidf_eclipse_ui_log_norm.npz
+    data/interim/alkhazi_tfidf_eclipse_ui_log_raw.npz
+    data/interim/alkhazi_tfidf_eclipse_ui_vocab.json
+    data/interim/alkhazi_tfidf_jdt_bug_norm.npz
+    data/interim/alkhazi_tfidf_jdt_bug_raw.npz
+    data/interim/alkhazi_tfidf_jdt_log_norm.npz
+    data/interim/alkhazi_tfidf_jdt_log_raw.npz
+    data/interim/alkhazi_tfidf_jdt_vocab.json
+    data/interim/alkhazi_tfidf_swt_bug_norm.npz
+    data/interim/alkhazi_tfidf_swt_bug_raw.npz
+    data/interim/alkhazi_tfidf_swt_log_norm.npz
+    data/interim/alkhazi_tfidf_swt_log_raw.npz
+    data/interim/alkhazi_tfidf_swt_vocab.json
+    outputs/25_alkhazi_history_gem.txt
+    scripts/25_alkhazi_history_gem.py
+  git status ao fim:
+     M .claude/settings.json
+     M CLAUDE.md
+     M DECISIONS.md
+     M NOTES.md
+     M registro/sessoes.log
+     M scripts/01_restore.py
+     M scripts/13_features_sanity.py
+     M scripts/16_make_samples.py
+     M scripts/17_build_viewer.py
+     M scripts/common.py
+    D  scripts/registro_sessao.sh
+    D  scripts/run_all.sh
+    ?? .gitattributes
+    ?? AMBIENTE_WINDOWS.md
+    ?? PLAN.md
+    ?? docs/
+    ?? outputs/23_d11_identities_applied_gem.txt
+    ?? outputs/23_d11_identities_gem.txt
+    ?? outputs/24_e301_build_base_gem.txt
+    ?? outputs/25_alkhazi_history_gem.txt
+    ?? requirements.txt
+    ?? scripts/23_d11_identities_gem.py
+    ?? scripts/24_e301_build_base_gem.py
+    ?? scripts/25_alkhazi_history_gem.py
+    ?? scripts/registro_sessao.py
+    ?? scripts/run_all.py
+    ?? setup.ps1
+  diff vs HEAD: 12 files changed, 266 insertions(+), 108 deletions(-)
+
+=== sessão 1f5d4d84 | fim em 2026-12-21 17:20:10 | HEAD ec5c0d2 -> ec5c0d2
+  arquivos tocados:
+    data/interim/alkhazi_bugs.parquet
+    data/interim/alkhazi_dev_bug_history.parquet
+    data/interim/alkhazi_dev_commit_history.parquet
+    data/interim/alkhazi_dev_file_first_touch.parquet
+    data/interim/alkhazi_features.parquet
+    data/interim/alkhazi_l2r_scores_test.parquet
+    data/interim/alkhazi_l2r_scores_val.parquet
+    data/interim/alkhazi_rr_test.parquet
+    data/interim/alkhazi_scores_test.parquet
+    data/interim/alkhazi_scores_val.parquet
+    data/interim/alkhazi_tfidf_birt_bug_norm.npz
+    data/interim/alkhazi_tfidf_birt_bug_raw.npz
+    data/interim/alkhazi_tfidf_birt_log_norm.npz
+    data/interim/alkhazi_tfidf_birt_log_raw.npz
+    data/interim/alkhazi_tfidf_birt_vocab.json
+    data/interim/alkhazi_tfidf_eclipse_ui_bug_norm.npz
+    data/interim/alkhazi_tfidf_eclipse_ui_bug_raw.npz
+    data/interim/alkhazi_tfidf_eclipse_ui_log_norm.npz
+    data/interim/alkhazi_tfidf_eclipse_ui_log_raw.npz
+    data/interim/alkhazi_tfidf_eclipse_ui_vocab.json
+    data/interim/alkhazi_tfidf_jdt_bug_norm.npz
+    data/interim/alkhazi_tfidf_jdt_bug_raw.npz
+    data/interim/alkhazi_tfidf_jdt_log_norm.npz
+    data/interim/alkhazi_tfidf_jdt_log_raw.npz
+    data/interim/alkhazi_tfidf_jdt_vocab.json
+    data/interim/alkhazi_tfidf_swt_bug_norm.npz
+    data/interim/alkhazi_tfidf_swt_bug_raw.npz
+    data/interim/alkhazi_tfidf_swt_log_norm.npz
+    data/interim/alkhazi_tfidf_swt_log_raw.npz
+    data/interim/alkhazi_tfidf_swt_vocab.json
+    outputs/25_alkhazi_history_gem.txt
+    outputs/26_alkhazi_features_gem.txt
+    outputs/27_alkhazi_rank_gem.txt
+    outputs/28_alkhazi_eval_gem.txt
+    scripts/25_alkhazi_history_gem.py
+    scripts/26_alkhazi_features_gem.py
+    scripts/27_alkhazi_rank_gem.py
+    scripts/28_alkhazi_eval_gem.py
+  git status ao fim:
+     M .claude/settings.json
+     M CLAUDE.md
+     M DECISIONS.md
+     M NOTES.md
+     M registro/sessoes.log
+     M scripts/01_restore.py
+     M scripts/13_features_sanity.py
+     M scripts/16_make_samples.py
+     M scripts/17_build_viewer.py
+     M scripts/common.py
+    D  scripts/registro_sessao.sh
+    D  scripts/run_all.sh
+    ?? .gitattributes
+    ?? AMBIENTE_WINDOWS.md
+    ?? PLAN.md
+    ?? docs/
+    ?? outputs/23_d11_identities_applied_gem.txt
+    ?? outputs/23_d11_identities_gem.txt
+    ?? outputs/24_e301_build_base_gem.txt
+    ?? outputs/25_alkhazi_history_gem.txt
+    ?? outputs/26_alkhazi_features_gem.txt
+    ?? outputs/27_alkhazi_rank_gem.txt
+    ?? outputs/28_alkhazi_eval_gem.txt
+    ?? requirements.txt
+    ?? scripts/23_d11_identities_gem.py
+    ?? scripts/24_e301_build_base_gem.py
+    ?? scripts/25_alkhazi_history_gem.py
+    ?? scripts/26_alkhazi_features_gem.py
+    ?? scripts/27_alkhazi_rank_gem.py
+    ?? scripts/28_alkhazi_eval_gem.py
+    ?? scripts/registro_sessao.py
+    ?? scripts/run_all.py
+    ?? setup.ps1
+  diff vs HEAD: 12 files changed, 423 insertions(+), 109 deletions(-)
